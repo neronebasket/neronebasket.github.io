@@ -486,8 +486,8 @@ export function GraphicGenerator({ games, teamLogos }: { games: SiteGame[]; team
             {fullGame.subject && <button className="gg-remove-image" type="button" onClick={() => { fullGameUploadVersion.current++; updateFullGame({ subject: '' }); }}>Rimuovi giocatore</button>}
             <div className="gg-grid gg-sliders">
               <RangeField label="Posizione orizzontale" value={fullGame.subjectX} min={-440} max={440} suffix=" px" onChange={subjectX => updateFullGame({ subjectX })} />
-              <RangeField label="Posizione verticale" value={fullGame.subjectY} min={-400} max={400} suffix=" px" onChange={subjectY => updateFullGame({ subjectY })} />
-              <RangeField label="Dimensione giocatore" value={fullGame.subjectZoom} min={0.5} max={2} step={0.05} onChange={subjectZoom => updateFullGame({ subjectZoom })} />
+              <RangeField label="Posizione verticale" value={fullGame.subjectY} min={-1200} max={1200} suffix=" px" onChange={subjectY => updateFullGame({ subjectY })} />
+              <RangeField label="Dimensione giocatore" value={fullGame.subjectZoom} min={0.5} max={2.75} step={0.05} onChange={subjectZoom => updateFullGame({ subjectZoom })} />
             </div>
           </section>
         </> : <>

@@ -710,19 +710,17 @@ async function fullGameGraphic(ctx: CanvasRenderingContext2D, game: FullGameGrap
   if (away) containVisible(ctx, away, awayCenter - 151, 405, 302, 240);
   ctx.fillStyle = ink;
   text(ctx, 'VS', center, 501, 98, 56, displayFont, '400', 'center');
-  text(ctx, game.homeTeam.toLocaleUpperCase('it-IT'), homeCenter, 667, 398, 42, detailFont, '700', 'center');
-  text(ctx, game.awayTeam.toLocaleUpperCase('it-IT'), awayCenter, 667, 398, 42, detailFont, '700', 'center');
 
   ctx.fillStyle = '#f7f3ee70';
-  ctx.fillRect(left, 747, contentWidth, 2);
+  ctx.fillRect(left, 698, contentWidth, 2);
   ctx.fillStyle = ink;
   const when = `${matchdayDateLabel(game.date)} · ${game.time || 'ORARIO DA DEFINIRE'}`;
-  text(ctx, when, center, 781, contentWidth, 43, 'Georgia, serif', 'italic 700', 'center');
+  text(ctx, when, center, 747, contentWidth, 43, 'Georgia, serif', 'italic 700', 'center');
   const venue = game.venue.trim();
   const address = game.address.trim();
-  if (venue) text(ctx, venue, center, 862, contentWidth, 35, detailFont, '700', 'center');
+  if (venue) text(ctx, venue, center, 828, contentWidth, 35, detailFont, '700', 'center');
   if (address && address.toLocaleLowerCase('it-IT') !== venue.toLocaleLowerCase('it-IT')) {
-    lines(ctx, address, center, venue ? 916 : 862, contentWidth, 2, 31, 40, detailFont, '400', 'center');
+    lines(ctx, address, center, venue ? 882 : 828, contentWidth, 2, 31, 40, detailFont, '400', 'center');
   }
 }
 
