@@ -1,6 +1,6 @@
 import { assetPath } from '@/lib/paths';
 
-export type GraphicType = 'calendario' | 'week' | 'matchday' | 'risultato';
+export type GraphicType = 'calendario' | 'week' | 'matchday' | 'risultato' | 'partita-completa';
 export type WeekFormat = 'post' | 'story';
 export type WeekLayout = 'glass' | 'poster';
 export type GlassLayer = 'behind' | 'front';
@@ -17,6 +17,11 @@ type GlassBase = { id: string; x: number; y: number; width: number; height: numb
 export type MatchGlass = GlassBase & { kind: 'match'; match: WeekMatch; fontSizes: WeekMatchFontSizes; detailsGap: number };
 export type SponsorGlass = GlassBase & { kind: 'sponsor'; sponsorId: string };
 export type Glass = MatchGlass | SponsorGlass;
+export type FullGameGraphic = {
+  gameId: string; homeTeam: string; awayTeam: string; homeLogo: string; awayLogo: string;
+  league: string; round: string; date: string; time: string; venue: string; address: string;
+  background: string; subject: string; subjectX: number; subjectY: number; subjectZoom: number;
+};
 export type GraphicState = {
   type: GraphicType; month: string; leftName: string; rightName: string; appointments: Appointment[];
   calendarLeftX: number; calendarRightX: number; calendarTopGap: number; calendarMatchGap: number;
@@ -30,7 +35,13 @@ export type GraphicState = {
   matchdayDate: string; matchdayTime: string; matchdaySubjectX: number; matchdaySubjectY: number; matchdaySubjectZoom: number;
   matchdayShadowX: number; matchdayShadowY: number; matchdayShadowWidth: number; matchdayShadowHeight: number;
   matchdayShadowBlur: number; matchdayShadowOpacity: number;
+  fullGame: FullGameGraphic;
 };
+
+export function graphicSize(type: GraphicType, weekFormat: WeekFormat) {
+  if (type === 'partita-completa') return { width: 1920, height: 1080 };
+  return { width: 1080, height: type === 'week' && weekFormat === 'story' ? 1920 : 1350 };
+}
 
 export const SPONSORS = [
   { id: 'maisondali', name: 'Maison Dalì', logo: '/assets/sponsors/maisondali.png' },
@@ -645,8 +656,79 @@ async function risultato(ctx: CanvasRenderingContext2D, s: GraphicState) {
   const logo = await optionalImage(sponsor.logo);
   if (logo) containVisible(ctx, logo, stripCenterX - 110, 1137, 220, 190);
 }
+
+async function fullGameGraphic(ctx: CanvasRenderingContext2D, game: FullGameGraphic, width: number, height: number) {
+  const [home, away, player] = await Promise.all([
+    optionalImage(matchdayClubLogo(game.homeTeam) || game.homeLogo),
+    optionalImage(matchdayClubLogo(game.awayTeam) || game.awayLogo),
+    optionalImage(game.subject),
+  ]);
+  ctx.fillStyle = /^#[0-9a-f]{6}$/i.test(game.background) ? game.background : '#c80b1d';
+  ctx.fillRect(0, 0, width, height);
+
+  const portraitLeft = 1040;
+  if (player) {
+    const bounds = visibleBounds(player);
+    const portraitWidth = width - portraitLeft;
+    const scale = Math.min(portraitWidth / bounds.w, (height - 72) / bounds.h) * game.subjectZoom;
+    const dw = bounds.w * scale, dh = bounds.h * scale;
+    const x = portraitLeft + (portraitWidth - dw) / 2 + game.subjectX;
+    const y = height - dh + game.subjectY;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(portraitLeft, 0, portraitWidth, height); ctx.clip();
+    ctx.drawImage(player, bounds.x, bounds.y, bounds.w, bounds.h, x, y, dw, dh);
+    ctx.restore();
+  }
+
+  const left = 96;
+  const contentWidth = 900;
+  const center = left + contentWidth / 2;
+  const displayFont = 'Anton, Impact, sans-serif';
+  const detailFont = '"DM Sans", Arial, sans-serif';
+  const ink = '#f7f3ee';
+  ctx.fillStyle = ink;
+  ctx.font = 'italic 700 28px Georgia, serif';
+  trackedText(ctx, 'NERONE BASKET ANZIO', center, 61, contentWidth, 6);
+
+  const title = 'PARTITA COMPLETA';
+  ctx.save();
+  ctx.font = `400 148px ${displayFont}`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  const titleMetrics = ctx.measureText(title);
+  const glyphHeight = titleMetrics.actualBoundingBoxAscent + titleMetrics.actualBoundingBoxDescent || 148;
+  ctx.translate(center, 127);
+  ctx.scale(1, 180 / glyphHeight);
+  ctx.fillText(title, 0, titleMetrics.actualBoundingBoxAscent, contentWidth);
+  ctx.restore();
+
+  const league = [game.league.trim(), weekRoundLabel(game.round)].filter(Boolean).join(' · ');
+  if (league) text(ctx, league.toLocaleUpperCase('it-IT'), center, 344, contentWidth, 34, detailFont, '700', 'center');
+
+  const homeCenter = left + contentWidth * .225;
+  const awayCenter = left + contentWidth * .775;
+  if (home) containVisible(ctx, home, homeCenter - 151, 405, 302, 240);
+  if (away) containVisible(ctx, away, awayCenter - 151, 405, 302, 240);
+  ctx.fillStyle = ink;
+  text(ctx, 'VS', center, 501, 98, 56, displayFont, '400', 'center');
+  text(ctx, game.homeTeam.toLocaleUpperCase('it-IT'), homeCenter, 667, 398, 42, detailFont, '700', 'center');
+  text(ctx, game.awayTeam.toLocaleUpperCase('it-IT'), awayCenter, 667, 398, 42, detailFont, '700', 'center');
+
+  ctx.fillStyle = '#f7f3ee70';
+  ctx.fillRect(left, 747, contentWidth, 2);
+  ctx.fillStyle = ink;
+  const when = `${matchdayDateLabel(game.date)} · ${game.time || 'ORARIO DA DEFINIRE'}`;
+  text(ctx, when, center, 781, contentWidth, 43, 'Georgia, serif', 'italic 700', 'center');
+  const venue = game.venue.trim();
+  const address = game.address.trim();
+  if (venue) text(ctx, venue, center, 862, contentWidth, 35, detailFont, '700', 'center');
+  if (address && address.toLocaleLowerCase('it-IT') !== venue.toLocaleLowerCase('it-IT')) {
+    lines(ctx, address, center, venue ? 916 : 862, contentWidth, 2, 31, 40, detailFont, '400', 'center');
+  }
+}
+
 export async function drawGraphic(canvas: HTMLCanvasElement, state: GraphicState) {
-  canvas.width = 1080; canvas.height = state.type === 'week' && state.weekFormat === 'story' ? 1920 : 1350;
+  const { width, height } = graphicSize(state.type, state.weekFormat);
+  canvas.width = width; canvas.height = height;
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas non disponibile nel browser.');
   await document.fonts.ready;
@@ -657,4 +739,5 @@ export async function drawGraphic(canvas: HTMLCanvasElement, state: GraphicState
   }
   if (state.type === 'matchday') await matchday(ctx, state);
   if (state.type === 'risultato') await risultato(ctx, state);
+  if (state.type === 'partita-completa') await fullGameGraphic(ctx, state.fullGame, width, height);
 }

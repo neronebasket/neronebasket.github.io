@@ -2,16 +2,16 @@
 
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { ArrowDownToLine, CalendarDays, ImagePlus, Plus, Trash2 } from 'lucide-react';
-import { compareCalendarAppointments, DEFAULT_WEEK_DETAILS_GAP, DEFAULT_WEEK_HEADER_FONT_SIZES, DEFAULT_WEEK_MATCH_FONT_SIZES, drawGraphic, LOGOS, matchdayClubLogo, matchdayLogo, MATCHDAY_WHITE_LOGOS, SPONSORS, type Appointment, type Glass, type GraphicState, type GraphicType, type WeekFormat, type WeekMatch, type WeekMatchFontSizes } from '@/lib/graphic-generator';
+import { compareCalendarAppointments, DEFAULT_WEEK_DETAILS_GAP, DEFAULT_WEEK_HEADER_FONT_SIZES, DEFAULT_WEEK_MATCH_FONT_SIZES, drawGraphic, graphicSize, LOGOS, matchdayClubLogo, matchdayLogo, MATCHDAY_WHITE_LOGOS, SPONSORS, type Appointment, type FullGameGraphic, type Glass, type GraphicState, type GraphicType, type WeekFormat, type WeekMatch, type WeekMatchFontSizes } from '@/lib/graphic-generator';
 import './graphic-generator.css';
 
 export type SiteGame = {
   id: string; date: string; time: string; club: 'nerone' | 'nerone-bounganvillae';
   homeId: string; awayId: string; home: string; away: string; homeLogo: string; awayLogo: string;
-  competition: string; round: string; address: string; homeScore: number | null; awayScore: number | null;
+  competition: string; league: string; round: string; venue: string; address: string; homeScore: number | null; awayScore: number | null;
 };
 
-const TYPE_LABELS: Record<GraphicType, string> = { calendario: 'Calendario', week: 'Week', matchday: 'Matchday', risultato: 'Risultato' };
+const TYPE_LABELS: Record<GraphicType, string> = { calendario: 'Calendario', week: 'Week', matchday: 'Matchday', risultato: 'Risultato', 'partita-completa': 'Partita completa' };
 const defaultWeekMatch: WeekMatch = {
   gameId: '', title: 'UISP Platinum', homeTeam: 'NERONE', awayTeam: 'SAMURAI',
   homeLogo: '/assets/logo-testo-bianco.png', awayLogo: '/assets/teams/2026-27/samurai.png',
@@ -42,6 +42,11 @@ const initialState: GraphicState = {
   matchdayDate: '2026-10-21', matchdayTime: '21:00', matchdaySubjectX: 0, matchdaySubjectY: 0, matchdaySubjectZoom: 1,
   matchdayShadowX: 0, matchdayShadowY: 18, matchdayShadowWidth: 260, matchdayShadowHeight: 58,
   matchdayShadowBlur: 24, matchdayShadowOpacity: 57,
+  fullGame: {
+    gameId: '', homeTeam: 'Nerone', awayTeam: '', homeLogo: matchdayLogo('nerone'), awayLogo: '',
+    league: '', round: '', date: '', time: '', venue: '', address: '',
+    background: '#c80b1d', subject: '', subjectX: 0, subjectY: 0, subjectZoom: 1,
+  },
 };
 
 function parseCsv(source: string): string[][] {
@@ -81,6 +86,14 @@ function gameAppointment(game: SiteGame): Appointment {
   const atHome = game.homeId === game.club;
   return { id: game.id, club: game.club, date: game.date, time: game.time, opponent: atHome ? game.away : game.home, atHome };
 }
+function fullGameFromSiteGame(game: SiteGame) {
+  return {
+    gameId: game.id, homeTeam: game.home, awayTeam: game.away,
+    homeLogo: matchdayLogo(game.homeId), awayLogo: matchdayLogo(game.awayId),
+    league: game.league, round: game.round === game.league ? '' : game.round,
+    date: game.date, time: game.time, venue: game.venue, address: game.address,
+  };
+}
 function Field({ label, value, onChange, placeholder, type = 'text' }: { label: string; value: string; onChange: (value: string) => void; placeholder?: string; type?: string }) {
   return <label className="gg-field"><span>{label}</span><input type={type} value={value} placeholder={placeholder} onChange={event => onChange(event.target.value)} /></label>;
 }
@@ -99,13 +112,17 @@ function RangeField({ label, value, min, max, step = 1, suffix = '', onChange }:
 }
 
 export function GraphicGenerator({ games, teamLogos }: { games: SiteGame[]; teamLogos: { id: string; name: string; logo: string }[] }) {
-  const [state, setState] = useState<GraphicState>(() => ({
-    ...initialState,
-    glasses: initialState.glasses.map((glass, index) => glass.kind === 'match' ? { ...glass, match: weekMatchFromGame(games[index]) } : glass),
-  }));
+  const [state, setState] = useState<GraphicState>(() => {
+    const example = games.find(game => matchdayLogo(game.homeId) && matchdayLogo(game.awayId));
+    return {
+      ...initialState,
+      glasses: initialState.glasses.map((glass, index) => glass.kind === 'match' ? { ...glass, match: weekMatchFromGame(games[index]) } : glass),
+      fullGame: example ? { ...initialState.fullGame, ...fullGameFromSiteGame(example) } : initialState.fullGame,
+    };
+  });
   const [selectedGame, setSelectedGame] = useState('');
   const [message, setMessage] = useState('');
-  const [ready, setReady] = useState(false);
+  const [renderedState, setRenderedState] = useState<GraphicState | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const renderId = useRef(0);
   const csvInput = useRef<HTMLInputElement>(null);
@@ -113,13 +130,24 @@ export function GraphicGenerator({ games, teamLogos }: { games: SiteGame[]; team
   const photoFile = useRef<File | null>(null);
   const photoVersion = useRef(0);
   const posterUploadVersion = useRef(0);
-  const canvasHeight = state.type === 'week' && state.weekFormat === 'story' ? 1920 : 1350;
+  const fullGameUploadVersion = useRef(0);
+  const { width: canvasWidth, height: canvasHeight } = graphicSize(state.type, state.weekFormat);
+  const ready = renderedState === state;
   const isWeekPoster = state.type === 'week' && state.weekLayout === 'poster';
   const update = <K extends keyof GraphicState>(key: K, value: GraphicState[K]) => { setMessage(''); setState(current => ({ ...current, [key]: value })); };
 
   function updateWeekPoster(patch: Partial<GraphicState['weekPoster']>) {
     setMessage('');
     setState(current => ({ ...current, weekPoster: { ...current.weekPoster, ...patch } }));
+  }
+  function updateFullGame(patch: Partial<FullGameGraphic>) {
+    setMessage('');
+    setState(current => ({ ...current, fullGame: { ...current.fullGame, ...patch } }));
+  }
+
+  function pickFullGame(gameId: string) {
+    const game = games.find(item => item.id === gameId);
+    updateFullGame(game ? fullGameFromSiteGame(game) : { gameId: '' });
   }
   function updateTeam(side: 'home' | 'away', value: string) {
     setMessage('');
@@ -144,14 +172,14 @@ export function GraphicGenerator({ games, teamLogos }: { games: SiteGame[]; team
   useEffect(() => {
     const id = ++renderId.current;
     const frame = document.createElement('canvas');
-    setReady(false);
     drawGraphic(frame, state).then(() => {
       if (renderId.current !== id || !canvasRef.current) return;
       const target = canvasRef.current;
       target.width = frame.width; target.height = frame.height;
       target.getContext('2d')?.drawImage(frame, 0, 0);
-      setReady(true);
-    }).catch(error => { if (renderId.current === id) { setReady(false); setMessage(error instanceof Error ? error.message : 'Errore nella generazione.'); } });
+      setRenderedState(state);
+    }).catch(error => { if (renderId.current === id) setMessage(error instanceof Error ? error.message : 'Errore nella generazione.'); });
+    return () => { renderId.current++; };
   }, [state]);
 
   function pickGame(gameId: string) {
@@ -217,12 +245,22 @@ export function GraphicGenerator({ games, teamLogos }: { games: SiteGame[]; team
     reader.onload = () => { if (version === photoVersion.current) { setMessage(''); setState(current => ({ ...current, photo: String(reader.result ?? ''), subjectPhoto: '' })); } };
     reader.readAsDataURL(file);
   }
-  function uploadMatchdaySubject(file?: File) {
+  function uploadPlayerPng(file?: File, target: 'matchday' | 'fullGame' = 'matchday') {
     if (!file) return;
-    if (file.type !== 'image/png') { setMessage('Per Matchday carica un file PNG già scontornato.'); return; }
+    if (file.type !== 'image/png' && (file.type || !/\.png$/i.test(file.name))) {
+      setMessage('Carica un file PNG già scontornato.');
+      return;
+    }
+    const version = target === 'fullGame' ? ++fullGameUploadVersion.current : 0;
     const reader = new FileReader();
-    reader.onload = () => { setMessage(''); setState(current => ({ ...current, matchdaySubject: String(reader.result ?? '') })); };
-    reader.onerror = () => setMessage('Impossibile leggere il PNG del giocatore.');
+    reader.onload = () => {
+      const subject = String(reader.result ?? '');
+      if (target === 'matchday') update('matchdaySubject', subject);
+      else if (version === fullGameUploadVersion.current) updateFullGame({ subject });
+    };
+    reader.onerror = () => {
+      if (target === 'matchday' || version === fullGameUploadVersion.current) setMessage('Impossibile leggere il PNG del giocatore.');
+    };
     reader.readAsDataURL(file);
   }
   async function uploadSubject(file?: File) {
@@ -323,7 +361,7 @@ export function GraphicGenerator({ games, teamLogos }: { games: SiteGame[]; team
   }
   function pointerPosition(event: React.PointerEvent<HTMLCanvasElement>) {
     const bounds = event.currentTarget.getBoundingClientRect();
-    return { x: (event.clientX - bounds.left) * 1080 / bounds.width, y: (event.clientY - bounds.top) * canvasHeight / bounds.height };
+    return { x: (event.clientX - bounds.left) * canvasWidth / bounds.width, y: (event.clientY - bounds.top) * canvasHeight / bounds.height };
   }
   function pointerDown(event: React.PointerEvent<HTMLCanvasElement>) {
     if (state.type !== 'week' || isWeekPoster) return;
@@ -339,6 +377,10 @@ export function GraphicGenerator({ games, teamLogos }: { games: SiteGame[]; team
 
   const matchdayHomeClubLogo = matchdayClubLogo(state.homeTeam);
   const matchdayAwayClubLogo = matchdayClubLogo(state.awayTeam);
+  const whiteLogoOptions = [{ value: '', label: 'Nessuno' }, ...MATCHDAY_WHITE_LOGOS.map(item => ({ value: item.logo, label: item.name }))];
+  const fullGame = state.fullGame;
+  const fullGameHomeClubLogo = matchdayClubLogo(fullGame.homeTeam);
+  const fullGameAwayClubLogo = matchdayClubLogo(fullGame.awayTeam);
   const logoOptions = state.type === 'matchday'
     ? MATCHDAY_WHITE_LOGOS.map(item => ({ value: item.logo, label: item.name }))
     : state.type === 'risultato'
@@ -398,7 +440,7 @@ export function GraphicGenerator({ games, teamLogos }: { games: SiteGame[]; team
           </section>
           <section className="gg-panel"><div className="gg-panel-head"><span>03</span><h3>Sfondo e giocatore</h3></div>
             <div className="gg-grid"><ColorField label="Colore dello sfondo" value={state.matchdayBackground} onChange={value => update('matchdayBackground', value)} /></div>
-            <label className="gg-upload gg-matchday-upload"><ImagePlus size={22} /><span>{state.matchdaySubject ? 'Sostituisci PNG del giocatore' : 'Carica PNG del giocatore'}</span><small>Immagine già scontornata · resta nel browser</small><input type="file" accept="image/png" onChange={event => { uploadMatchdaySubject(event.target.files?.[0]); event.target.value = ''; }} /></label>
+            <label className="gg-upload gg-matchday-upload"><ImagePlus size={22} /><span>{state.matchdaySubject ? 'Sostituisci PNG del giocatore' : 'Carica PNG del giocatore'}</span><small>Immagine già scontornata · resta nel browser</small><input type="file" accept="image/png" onChange={event => { uploadPlayerPng(event.target.files?.[0]); event.target.value = ''; }} /></label>
             {state.matchdaySubject && <button className="gg-remove-image" type="button" onClick={() => update('matchdaySubject', '')}>Rimuovi giocatore</button>}
             <div className="gg-grid gg-sliders">
               <RangeField label="Posizione orizzontale" value={state.matchdaySubjectX} min={-280} max={280} suffix=" px" onChange={value => update('matchdaySubjectX', value)} />
@@ -414,6 +456,38 @@ export function GraphicGenerator({ games, teamLogos }: { games: SiteGame[]; team
                 <RangeField label="Sfocatura" value={state.matchdayShadowBlur} min={0} max={50} suffix=" px" onChange={value => update('matchdayShadowBlur', value)} />
                 <RangeField label="Opacità" value={state.matchdayShadowOpacity} min={0} max={100} suffix="%" onChange={value => update('matchdayShadowOpacity', value)} />
               </div>
+            </div>
+          </section>
+        </> : state.type === 'partita-completa' ? <>
+          <section className="gg-panel">
+            <div className="gg-panel-head"><h3>Partita e loghi</h3></div>
+            <div className="gg-grid">
+              <Select label="Prendi dal calendario" value={fullGame.gameId} onChange={pickFullGame} options={[{ value: '', label: 'Compila manualmente' }, ...games.map(game => ({ value: game.id, label: `${game.date} · ${game.home} – ${game.away}` }))]} />
+              <Field label="Campionato" value={fullGame.league} onChange={league => updateFullGame({ league })} />
+              <Field label="Squadra di casa" value={fullGame.homeTeam} onChange={homeTeam => updateFullGame({ homeTeam })} />
+              <Field label="Squadra ospite" value={fullGame.awayTeam} onChange={awayTeam => updateFullGame({ awayTeam })} />
+              <Select label="Logo bianco casa" value={fullGameHomeClubLogo || fullGame.homeLogo} disabled={Boolean(fullGameHomeClubLogo)} onChange={homeLogo => updateFullGame({ homeLogo })} options={whiteLogoOptions} />
+              <Select label="Logo bianco ospite" value={fullGameAwayClubLogo || fullGame.awayLogo} disabled={Boolean(fullGameAwayClubLogo)} onChange={awayLogo => updateFullGame({ awayLogo })} options={whiteLogoOptions} />
+              <Field label="Giornata" value={fullGame.round} placeholder="Es. 3" onChange={round => updateFullGame({ round })} />
+              <Field label="Campo" value={fullGame.venue} onChange={venue => updateFullGame({ venue })} />
+              <Field label="Data" type="date" value={fullGame.date} onChange={date => updateFullGame({ date })} />
+              <Field label="Ora" type="time" value={fullGame.time} onChange={time => updateFullGame({ time })} />
+              <Field label="Indirizzo" value={fullGame.address} onChange={address => updateFullGame({ address })} />
+            </div>
+          </section>
+          <section className="gg-panel">
+            <div className="gg-panel-head"><h3>Sfondo e mezzo busto</h3></div>
+            <div className="gg-grid"><ColorField label="Colore dello sfondo" value={fullGame.background} onChange={background => updateFullGame({ background })} /></div>
+            <label className="gg-upload gg-matchday-upload">
+              <ImagePlus size={22} /><span>{fullGame.subject ? 'Sostituisci PNG del giocatore' : 'Carica PNG del giocatore'}</span>
+              <small>Mezzo busto scontornato su sfondo trasparente</small>
+              <input type="file" accept="image/png,.png" onChange={event => { uploadPlayerPng(event.target.files?.[0], 'fullGame'); event.target.value = ''; }} />
+            </label>
+            {fullGame.subject && <button className="gg-remove-image" type="button" onClick={() => { fullGameUploadVersion.current++; updateFullGame({ subject: '' }); }}>Rimuovi giocatore</button>}
+            <div className="gg-grid gg-sliders">
+              <RangeField label="Posizione orizzontale" value={fullGame.subjectX} min={-440} max={440} suffix=" px" onChange={subjectX => updateFullGame({ subjectX })} />
+              <RangeField label="Posizione verticale" value={fullGame.subjectY} min={-400} max={400} suffix=" px" onChange={subjectY => updateFullGame({ subjectY })} />
+              <RangeField label="Dimensione giocatore" value={fullGame.subjectZoom} min={0.5} max={2} step={0.05} onChange={subjectZoom => updateFullGame({ subjectZoom })} />
             </div>
           </section>
         </> : <>
@@ -473,11 +547,11 @@ export function GraphicGenerator({ games, teamLogos }: { games: SiteGame[]; team
           <button className="gg-add" type="button" onClick={addGlass}><Plus size={17} /> {isWeekPoster ? 'Aggiungi partita' : 'Aggiungi glass'}</button>
         </section>}
 
-        {state.type !== 'week' && <section className="gg-panel"><div className="gg-panel-head"><span>04</span><h3>Sponsor</h3></div><Select label="Logo sponsor" value={state.sponsor} onChange={value => update('sponsor', value)} options={sponsorOptions} /></section>}
+        {state.type !== 'week' && state.type !== 'partita-completa' && <section className="gg-panel"><div className="gg-panel-head"><span>04</span><h3>Sponsor</h3></div><Select label="Logo sponsor" value={state.sponsor} onChange={value => update('sponsor', value)} options={sponsorOptions} /></section>}
         </Fragment>
         <p className="gg-local-note">Il lavoro resta in questa scheda: scarica il PNG prima di chiuderla.</p>
       </div>
-      <aside className="gg-preview"><div className="gg-preview-head"><div><p className="gg-eyebrow">ANTEPRIMA LIVE</p><h2>{isWeekPoster ? 'Week Poster' : TYPE_LABELS[state.type]}</h2></div><span>1080 × {canvasHeight} px</span></div><div className="gg-canvas-wrap"><canvas ref={canvasRef} width="1080" height={canvasHeight} aria-label={`Anteprima ${isWeekPoster ? 'Week Poster' : TYPE_LABELS[state.type]}`} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }} style={{ aspectRatio: `1080 / ${canvasHeight}`, touchAction: state.type === 'week' && !isWeekPoster ? 'none' : 'auto' }} /></div>{message && <p className="gg-message" role="status">{message}</p>}<button className="gg-download" type="button" disabled={!ready} onClick={downloadPng}><ArrowDownToLine size={19} /> Scarica PNG</button><p className="gg-preview-note">{state.type === 'week' && state.weekFormat === 'story' ? 'Storia Instagram' : 'Post Instagram'} · esportazione alla risoluzione originale.</p></aside>
+      <aside className="gg-preview"><div className="gg-preview-head"><div><p className="gg-eyebrow">ANTEPRIMA LIVE</p><h2>{isWeekPoster ? 'Week Poster' : TYPE_LABELS[state.type]}</h2></div><span>{canvasWidth} × {canvasHeight} px</span></div><div className="gg-canvas-wrap"><canvas key={state.type} ref={canvasRef} width={canvasWidth} height={canvasHeight} aria-label={`Anteprima ${isWeekPoster ? 'Week Poster' : TYPE_LABELS[state.type]}`} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }} style={{ aspectRatio: `${canvasWidth} / ${canvasHeight}`, touchAction: state.type === 'week' && !isWeekPoster ? 'none' : 'auto' }} /></div>{message && <p className="gg-message" role="status">{message}</p>}<button className="gg-download" type="button" disabled={!ready} onClick={downloadPng}><ArrowDownToLine size={19} /> Scarica PNG</button><p className="gg-preview-note">{state.type === 'partita-completa' ? 'Orizzontale 16:9' : state.type === 'week' && state.weekFormat === 'story' ? 'Storia Instagram' : 'Post Instagram'} · esportazione alla risoluzione originale.</p></aside>
     </div>
   </main>;
 }
