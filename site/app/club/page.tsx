@@ -14,7 +14,7 @@ const sponsors = [
   {
     name: 'Superette',
     logo: '/assets/sponsors/superette.png',
-    description: 'La descrizione dello sponsor sarà disponibile a breve.',
+    description: 'Negozio di alimentari a Lavinio, in viale Ascanio.',
     links: [
       { label: 'Facebook', href: 'https://www.facebook.com/p/Superette-alimentari-Lavinio-100037508118919/?locale=it_IT', type: 'link' },
       { label: 'Viale Ascanio, 6–8 · Anzio', href: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x1325bcfb4afb72ff:0x3ad0c04a69e31adf?sa=X&ved=1t:8290&ictx=111', type: 'map' },
@@ -24,7 +24,7 @@ const sponsors = [
   {
     name: 'Officina Silvio Marsili',
     logo: '/assets/sponsors/silviomarsili.png',
-    description: 'La descrizione dello sponsor sarà disponibile a breve.',
+    description: 'Autofficina ad Anzio per la manutenzione e la riparazione delle auto.',
     links: [
       { label: 'autofficinamarsili.it', href: 'https://www.autofficinamarsili.it/', type: 'link' },
       { label: 'Via di Valle Schioia, 190 · Anzio', href: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x1325bcd877b3cea1:0x916e297de35109d4?sa=X&ved=1t:8290&ictx=111', type: 'map' },
@@ -34,7 +34,7 @@ const sponsors = [
   {
     name: 'Maison Dalì',
     logo: '/assets/sponsors/maisondali.png',
-    description: 'La descrizione dello sponsor sarà disponibile a breve.',
+    description: '',
     links: [
       { label: 'dalicouture.it', href: 'https://www.dalicouture.it/', type: 'link' },
       { label: 'Instagram', href: 'https://www.instagram.com/dalicouture.it/', type: 'link' },
@@ -43,9 +43,8 @@ const sponsors = [
   },
   {
     name: 'Luigi Mastroianni',
-    subtitle: 'Costruzioni e restauri',
     logo: '/assets/sponsors/mastroianni.png',
-    description: 'La descrizione dello sponsor sarà disponibile a breve.',
+    description: 'Attività edile che si occupa di costruzioni e restauri.',
     links: [
       { label: '338 201 1585', href: 'tel:+393382011585', type: 'phone' },
     ],
@@ -53,14 +52,21 @@ const sponsors = [
   {
     name: 'Laboradoro',
     logo: '/assets/sponsors/laboradoro.png',
-    description: 'La descrizione dello sponsor sarà disponibile a breve.',
-    links: [],
+    description: 'Gioielleria e oreficeria ad Anzio, in via di Valle Schioia.',
+    links: [
+      { label: 'Via di Valle Schioia, 138 · Anzio', href: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x1325bcd802366313:0x9f3aaff43a55dfbd', type: 'map' },
+      { label: '06 987 4022', href: 'tel:+39069874022', type: 'phone' },
+      { label: 'Instagram', href: 'https://www.instagram.com/laboradoro_gioielleria/', type: 'link' },
+      { label: 'TikTok', href: 'https://www.tiktok.com/@laboradoro', type: 'link' },
+    ],
   },
   {
-    name: 'Essence Academy',
+    name: 'Andrea y Corinne Essence Academy',
     logo: '/assets/sponsors/essence.png',
-    description: 'La descrizione dello sponsor sarà disponibile a breve.',
-    links: [],
+    description: '',
+    links: [
+      { label: 'Instagram', href: 'https://www.instagram.com/andrea_y_corinne/', type: 'link' },
+    ],
   },
 ] as const;
 
@@ -76,10 +82,24 @@ export default function ClubPage() {
           <p className="eyebrow">Il nostro club</p>
           <h2>La nostra storia</h2>
           <p>
-            Uno spazio dedicato alla nascita del Nerone Basket Anzio, alle persone
-            che hanno costruito la squadra e alle stagioni che ne hanno segnato il percorso.
+            L’ASD Nerone Basket Anzio nasce nel 2025 da un gruppo di ragazzi già
+            affiatato, unito dalla passione per la pallacanestro e dalla voglia
+            di costruire una squadra ad Anzio.
           </p>
-          <p>La biografia completa del club sarà pubblicata qui.</p>
+          <p>
+            Il club vede nel basket un’occasione per stare insieme e crescere.
+            L’obiettivo è offrire uno spazio a chi si avvicina alla pallacanestro
+            e a chi vuole tornare a giocare dopo una pausa, promuovendo la
+            partecipazione e il valore educativo dello sport.
+          </p>
+          <p>
+            Nella stagione 2025/26 il Nerone debutta nel campionato Amatori UISP
+            e raggiunge le semifinali. Dalla stagione 2026/27 il club schiera
+            due formazioni nei campionati Amatori UISP: il Nerone Basket Anzio
+            in Platinum e il Nerone Basket Anzio BGV in Gold. La sigla BGV
+            richiama via delle Bouganvillae, dove il playground è un punto
+            d’incontro per tanti appassionati del territorio.
+          </p>
         </article>
         <div className="venue-card">
           <div className="venue-photo"><img src={assetPath('/assets/calendar-bg.jpg')} alt="Campo da basket" /></div>
@@ -112,9 +132,8 @@ export default function ClubPage() {
             <div className="sponsor-copy">
               <div>
                 <h3>{sponsor.name}</h3>
-                {'subtitle' in sponsor && <p className="sponsor-subtitle">{sponsor.subtitle}</p>}
               </div>
-              <p className="sponsor-description">{sponsor.description}</p>
+              {sponsor.description && <p className="sponsor-description">{sponsor.description}</p>}
               {sponsor.links.length > 0 && <div className="sponsor-links" aria-label={`Contatti ${sponsor.name}`}>
                 {sponsor.links.map((link) => <a href={link.href} key={link.label} target={link.type === 'phone' ? undefined : '_blank'} rel={link.type === 'phone' ? undefined : 'noreferrer'}>
                   {link.type === 'map' ? <MapPin size={17} /> : link.type === 'phone' ? <Phone size={17} /> : <ExternalLink size={17} />}

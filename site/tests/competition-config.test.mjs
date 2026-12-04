@@ -93,7 +93,7 @@ test('Laboradoro ed Essence Academy sono disponibili come sponsor', () => {
   const generator = readFileSync(join(testsRoot, '../lib/graphic-generator.ts'), 'utf8');
 
   assert.match(club, /name: 'Laboradoro'/);
-  assert.match(club, /name: 'Essence Academy'/);
+  assert.match(club, /name: 'Andrea y Corinne Essence Academy'/);
   assert.match(generator, /id: 'laboradoro'/);
   assert.match(generator, /id: 'essence-academy'/);
   assert.ok(existsSync(join(testsRoot, '../public/assets/sponsors/laboradoro.png')));
