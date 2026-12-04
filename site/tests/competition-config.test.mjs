@@ -50,7 +50,7 @@ test('il calendario Gold 2026/27 contiene tutte le gare e le dieci partite del N
   assert.equal(neroneBgvGames.length, 10);
   assert.match(goldCsv, /2026-27-gold-164,2026-11-19,21:15,played,cor-basket-villa-flaminia,monteverde-parrots,51,53/);
   assert.match(goldCsv, /2026-27-gold-166,2027-02-01,21:30,scheduled,elite-roma-young,nerone-bounganvillae/);
-  assert.match(goldCsv, /2026-27-gold-168,2026-12-02,21:30,scheduled,nerone-bounganvillae,monteverde-parrots/);
+  assert.match(goldCsv, /2026-27-gold-168,2026-12-02,21:30,played,nerone-bounganvillae,monteverde-parrots,42,48/);
   assert.match(goldCsv, /2026-27-gold-175,2027-01-29,21:45,scheduled,monteverde-parrots,r3-bombers/);
   assert.match(goldCsv, /2026-27-gold-178,2027-01-12,21:30,scheduled,nerone-bounganvillae,r3-bombers/);
   assert.match(goldCsv, /2026-27-gold-192,2027-03-13,16:00,scheduled,monteverde-parrots,elite-roma-young/);
@@ -64,13 +64,13 @@ test('il calendario Platinum 2026/27 contiene le sei partite del Nerone dopo il 
   const regularSeason = rows.filter((row) => row.includes(',regular-season,'));
   const neroneGames = regularSeason.filter((row) => /,nerone,|,nerone,,,/.test(row));
 
-  assert.equal(regularSeason.length, 6);
+  assert.equal(regularSeason.length, 12);
   assert.equal(neroneGames.length, 6);
-  assert.match(platinumCsv, /2026-27-platinum-nerone-g1,2026-12-22,20:30,scheduled,nerone,cavese-93-blu/);
-  assert.match(platinumCsv, /2026-27-platinum-nerone-g3,2026-12-13,20:30,scheduled,nerone,delfino-basket-anzio/);
+  assert.match(platinumCsv, /2026-27-platinum-nerone-g1,2026-12-22,21:30,scheduled,nerone,cavese-93-blu/);
+  assert.match(platinumCsv, /2026-27-platinum-nerone-g3,2027-01-10,20:30,scheduled,nerone,delfino-basket-anzio/);
   assert.match(platinumCsv, /2026-27-platinum-nerone-g4,2026-12-19,20:30,scheduled,boys-90-fiumicino,nerone/);
   assert.doesNotMatch(platinumCsv, /supernova-fiumicino-a/);
-  assert.doesNotMatch(platinumCsv, /,Giornata (?:2|7)$/m);
+  assert.ok(neroneGames.every((row) => !/,Giornata (?:2|7)$/.test(row)));
 });
 
 test('la classifica include le squadre del girone e riconosce le partite played', () => {

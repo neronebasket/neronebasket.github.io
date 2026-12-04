@@ -19,7 +19,7 @@ export function SeasonCalendar({ games }: { games: CalendarGame[] }) {
   const [date, setDate] = useState<Date | undefined>();
   const [team, setTeam] = useState('all');
   const selectedDate = date ? dateKey(date) : '';
-  const filteredGames = team === 'all' ? games : games.filter((game) => game.clubTeamId === team);
+  const filteredGames = games.filter((game) => game.date && (team === 'all' || game.clubTeamId === team));
   const selectedGames = filteredGames.filter((game) => game.date === selectedDate);
   const gameDates = filteredGames.map((game) => new Date(`${game.date}T12:00:00`));
   const gamesByDate = new Map<string, CalendarGame[]>();
