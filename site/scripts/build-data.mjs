@@ -79,6 +79,14 @@ function buildCompetition(seasonId, competition) {
     competition: competition.id,
   }));
   const gameIds = new Set();
+  const clubFixtures = games.filter((game) =>
+    competition.team && (game.home_team === competition.team || game.away_team === competition.team)
+    && (!game.phase || game.phase === 'regular-season')
+  );
+  const datedFixtures = clubFixtures.filter((game) => game.date && ['played', 'final', 'scheduled'].includes(game.status))
+    .sort((a, b) => `${a.date}T${a.time}`.localeCompare(`${b.date}T${b.time}`));
+  for (const game of clubFixtures) game.round = '';
+  datedFixtures.forEach((game, index) => { game.round = `Giornata ${index + 1}`; });
   for (const game of games) {
     if (!game.id) errors.push(`${competition.id}: una partita non ha un ID.`);
     if (gameIds.has(game.id)) errors.push(`${competition.id}: ID partita duplicato ${game.id}.`);

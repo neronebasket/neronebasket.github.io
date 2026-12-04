@@ -1,3 +1,6 @@
+'use client';
+
+import { useRomeDate, upcomingGames } from '@/lib/game-calendar';
 import { ArrowLeft } from 'lucide-react';
 import { CompetitionFilters } from '@/components/competition-filters';
 import { SiteFooter } from '@/components/site-footer';
@@ -18,7 +21,7 @@ function formatGameDate(date: string) {
 
 function orderedGames(games: Game[]) {
   return [...games].sort((first, second) => {
-    if (first.date && second.date) return second.date.localeCompare(first.date);
+    if (first.date && second.date) return `${second.date}T${second.time}`.localeCompare(`${first.date}T${first.time}`);
     if (first.date) return -1;
     if (second.date) return 1;
     return second.id.localeCompare(first.id, 'it', { numeric: true });
@@ -64,17 +67,17 @@ export function GamesPageView({ competition, seasonId }: { competition: Competit
     .filter((item) => selectedSeason?.competitions.some((dataItem) => dataItem.id === item.slug))
     .map((item) => ({ id: item.slug, label: item.shortName, href: archivePath('partite', item.slug, seasonId) }));
   const neroneGames = data?.games.filter((game) => isClubTeam(game.home_team) || isClubTeam(game.away_team)) ?? [];
-  const otherGames = orderedGames(data?.games.filter((game) => !isClubTeam(game.home_team) && !isClubTeam(game.away_team)) ?? []);
-  const today = new Date().toISOString().slice(0, 10);
-  const nextGame = [...neroneGames]
-    .filter((game) => game.status === 'scheduled' && game.date >= today)
-    .sort((first, second) => `${first.date}T${first.time}`.localeCompare(`${second.date}T${second.time}`))[0];
+  const completed = (game: Game) => game.status === 'played' || game.status === 'final';
+  const otherGames = orderedGames(data?.games.filter((game) =>
+    completed(game) && game.home_score != null && game.away_score != null
+    && !isClubTeam(game.home_team) && !isClubTeam(game.away_team)) ?? []);
+  const today = useRomeDate('');
+  const [nextGame, ...futureGames] = today ? upcomingGames(neroneGames, today) : [];
   const groups = [
     { id: 'upcoming', title: 'Prossima partita', games: nextGame ? [nextGame] : [] },
-    { id: 'finals', title: 'Fasi finali', games: orderedGames(neroneGames.filter((game) => game.phase === 'final-four' || game.phase === 'play-in')) },
-    { id: 'regular-season', title: 'Stagione regolare', games: orderedGames(neroneGames.filter((game) => (!game.phase || game.phase === 'regular-season') && game.id !== nextGame?.id)) },
-    { id: 'friendly', title: 'Amichevoli', games: orderedGames(neroneGames.filter((game) => game.phase === 'friendly' && game.id !== nextGame?.id)) },
-  ].filter((group) => group.games.length > 0);
+    { id: 'played', title: 'Partite giocate', games: orderedGames(neroneGames.filter(completed)) },
+    { id: 'future', title: 'Partite future', games: futureGames },
+  ];
 
   return <main>
     <SiteHeader />
@@ -97,10 +100,11 @@ export function GamesPageView({ competition, seasonId }: { competition: Competit
             <p className="eyebrow dark">Le nostre squadre</p>
             <h2>Tutte le partite</h2>
           </div>
-          {groups.length ? groups.map((group) => <section className={`game-phase${group.id === 'upcoming' ? ' game-phase-upcoming' : ''}`} key={group.id}>
+          {groups.map((group) => <section className={`game-phase${group.id === 'upcoming' ? ' game-phase-upcoming' : ''}`} key={group.id}>
             <h3>{group.title}</h3>
             <div className="result-list">{group.games.map((game) => <ResultCard game={game} featured={group.id === 'upcoming'} key={game.id} />)}</div>
-          </section>) : <div className="empty-result"><img src={assetPath('/assets/logo-nero.png')} alt="" /><strong>Calendario in aggiornamento</strong><p>Qui troverai tutte le partite della stagione.</p></div>}
+            {!group.games.length && <p>Nessuna partita da mostrare.</p>}
+          </section>)}
         </div>
 
         <aside className="results-panel other-games-panel">
@@ -113,7 +117,7 @@ export function GamesPageView({ competition, seasonId }: { competition: Competit
               <span>{sportsData.teams[game.home_team]?.short_name ?? game.home_team}</span>
               <b>{game.home_score ?? '–'}–{game.away_score ?? '–'}</b>
               <span>{sportsData.teams[game.away_team]?.short_name ?? game.away_team}</span>
-              <small>{formatGameDate(game.date)}{game.round ? ` · ${game.round}` : ''}</small>
+              <small>{formatGameDate(game.date)}</small>
             </div>
           ))}</div> : <p className="archive-empty-note">I risultati delle altre squadre compariranno qui quando saranno disponibili.</p>}
         </aside>

@@ -81,7 +81,7 @@ test('la classifica include le squadre del girone e riconosce le partite played'
 });
 
 test('la home seleziona una prossima partita distinta per Nerone e BGV', () => {
-  const home = readFileSync(join(testsRoot, '../app/page.tsx'), 'utf8');
+  const home = readFileSync(join(testsRoot, '../components/next-games.tsx'), 'utf8');
 
   assert.match(home, /isClubTeam\(game\.home_team\) \|\| isClubTeam\(game\.away_team\)/);
   assert.match(home, /clubTeams\.map/);
@@ -146,15 +146,14 @@ test('Francesco Menichelli usa il cognome corretto nei dati e nel roster', () =>
   assert.doesNotMatch(`${player}\n${roster}`, /menicucci/i);
 });
 
-test('le partite sono ordinate per fasi finali, stagione regolare e amichevoli', () => {
+test('la pagina Partite separa prossima gara, gare giocate e gare future', () => {
   const gamesView = readFileSync(join(testsRoot, '../components/games-page-view.tsx'), 'utf8');
-  const finals = gamesView.indexOf("id: 'finals'");
-  const regularSeason = gamesView.indexOf("id: 'regular-season'");
-  const friendly = gamesView.indexOf("id: 'friendly'");
+  const upcoming = gamesView.indexOf("id: 'upcoming'");
+  const played = gamesView.indexOf("id: 'played'");
+  const future = gamesView.indexOf("id: 'future'");
 
-  assert.ok(finals >= 0 && finals < regularSeason);
-  assert.ok(regularSeason < friendly);
-  assert.match(gamesView, /title: 'Fasi finali'.*game\.phase === 'final-four'.*game\.phase === 'play-in'/s);
+  assert.ok(upcoming >= 0 && upcoming < played && played < future);
+  assert.match(gamesView, /completed\(game\) && game\.home_score != null && game\.away_score != null/);
 });
 
 test('il campo del Nerone usa il nome Quattro Casette in tutto il sito', () => {

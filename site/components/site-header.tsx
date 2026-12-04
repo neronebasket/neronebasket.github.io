@@ -6,7 +6,7 @@ import { archivePath } from '@/lib/site-data';
 
 const primaryCompetition = sportsData.competitions[0]?.id ?? 'platinum';
 const links = [
-  { href: archivePath('campionato', primaryCompetition, sportsData.season), label: 'Campionato' },
+  { href: '/campionati', label: 'Campionati' },
   { href: archivePath('partite', primaryCompetition, sportsData.season), label: 'Partite' },
   { href: '/calendario', label: 'Calendario' },
   { href: '/roster', label: 'Roster' },

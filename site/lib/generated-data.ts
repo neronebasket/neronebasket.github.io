@@ -360,6 +360,11 @@ export const sportsData: SportsData = {
       "bio": "Profilo in aggiornamento."
     },
     {
+      "id": "francesco-gregori",
+      "name": "Francesco Gregori",
+      "bio": "Profilo in aggiornamento."
+    },
+    {
       "id": "francesco-menichelli",
       "name": "Francesco Menichelli",
       "bio": "Profilo in aggiornamento."
@@ -745,6 +750,15 @@ export const sportsData: SportsData = {
       "season": "2026-27",
       "competition": "gold",
       "team_id": "nerone-bounganvillae",
+      "player_id": "francesco-gregori",
+      "number": null,
+      "role": "",
+      "active": true
+    },
+    {
+      "season": "2026-27",
+      "competition": "gold",
+      "team_id": "nerone-bounganvillae",
       "player_id": "andrea-di-stella",
       "number": null,
       "role": "",
@@ -954,7 +968,7 @@ export const sportsData: SportsData = {
       "id": "platinum",
       "name": "Amatori UISP Platinum",
       "team": "nerone",
-      "description": "Dopo il ritiro della Supernova Fiumicino A, la prima fase riunisce quattro squadre in un girone con gare di andata e ritorno. Il Nerone disputa sei partite. La fase successiva sarà comunicata in seguito.",
+      "description": "La prima fase prevede un girone di quattro squadre con gare di andata e ritorno. Il Nerone disputa sei partite. La fase successiva sarà comunicata in seguito.",
       "notice": "* Regolamento e partecipazione ai campionati non ancora ufficiali.",
       "source_url": "https://www.campionatiuisproma.it/",
       "groups": [
@@ -1007,7 +1021,7 @@ export const sportsData: SportsData = {
           "youtube_url": "",
           "notes": "",
           "phase": "regular-season",
-          "round": "Giornata 1",
+          "round": "Giornata 2",
           "social_urls": [],
           "competition": "platinum"
         },
@@ -1045,7 +1059,7 @@ export const sportsData: SportsData = {
           "youtube_url": "",
           "notes": "",
           "phase": "regular-season",
-          "round": "Giornata 4",
+          "round": "Giornata 1",
           "social_urls": [],
           "competition": "platinum"
         },
@@ -1064,7 +1078,7 @@ export const sportsData: SportsData = {
           "youtube_url": "",
           "notes": "",
           "phase": "regular-season",
-          "round": "Giornata 6",
+          "round": "Giornata 4",
           "social_urls": [],
           "competition": "platinum"
         },
@@ -1083,7 +1097,7 @@ export const sportsData: SportsData = {
           "youtube_url": "",
           "notes": "",
           "phase": "regular-season",
-          "round": "Giornata 8",
+          "round": "Giornata 5",
           "social_urls": [],
           "competition": "platinum"
         },
@@ -1102,7 +1116,7 @@ export const sportsData: SportsData = {
           "youtube_url": "",
           "notes": "",
           "phase": "regular-season",
-          "round": "Giornata 9",
+          "round": "Giornata 6",
           "social_urls": [],
           "competition": "platinum"
         },
@@ -1388,7 +1402,7 @@ export const sportsData: SportsData = {
           "youtube_url": "",
           "notes": "",
           "phase": "regular-season",
-          "round": "Giornata 1",
+          "round": "Giornata 6",
           "social_urls": [],
           "competition": "gold"
         },
@@ -1426,7 +1440,7 @@ export const sportsData: SportsData = {
           "youtube_url": "",
           "notes": "",
           "phase": "regular-season",
-          "round": "Giornata 2",
+          "round": "Giornata 1",
           "social_urls": [],
           "competition": "gold"
         },
@@ -1464,7 +1478,7 @@ export const sportsData: SportsData = {
           "youtube_url": "",
           "notes": "",
           "phase": "regular-season",
-          "round": "Giornata 3",
+          "round": "Giornata 2",
           "social_urls": [],
           "competition": "gold"
         },
@@ -1540,7 +1554,7 @@ export const sportsData: SportsData = {
           "youtube_url": "",
           "notes": "",
           "phase": "regular-season",
-          "round": "Giornata 4",
+          "round": "Giornata 3",
           "social_urls": [],
           "competition": "gold"
         },
@@ -1616,7 +1630,7 @@ export const sportsData: SportsData = {
           "youtube_url": "",
           "notes": "",
           "phase": "regular-season",
-          "round": "Giornata 5",
+          "round": "Giornata 4",
           "social_urls": [],
           "competition": "gold"
         },
@@ -1673,7 +1687,7 @@ export const sportsData: SportsData = {
           "youtube_url": "",
           "notes": "",
           "phase": "regular-season",
-          "round": "Giornata 6",
+          "round": "Giornata 5",
           "social_urls": [],
           "competition": "gold"
         },
@@ -1985,7 +1999,7 @@ export const sportsData: SportsData = {
           "id": "platinum",
           "name": "Amatori UISP Platinum",
           "team": "nerone",
-          "description": "Dopo il ritiro della Supernova Fiumicino A, la prima fase riunisce quattro squadre in un girone con gare di andata e ritorno. Il Nerone disputa sei partite. La fase successiva sarà comunicata in seguito.",
+          "description": "La prima fase prevede un girone di quattro squadre con gare di andata e ritorno. Il Nerone disputa sei partite. La fase successiva sarà comunicata in seguito.",
           "notice": "* Regolamento e partecipazione ai campionati non ancora ufficiali.",
           "source_url": "https://www.campionatiuisproma.it/",
           "groups": [
@@ -2038,7 +2052,7 @@ export const sportsData: SportsData = {
               "youtube_url": "",
               "notes": "",
               "phase": "regular-season",
-              "round": "Giornata 1",
+              "round": "Giornata 2",
               "social_urls": [],
               "competition": "platinum"
             },
@@ -2076,7 +2090,7 @@ export const sportsData: SportsData = {
               "youtube_url": "",
               "notes": "",
               "phase": "regular-season",
-              "round": "Giornata 4",
+              "round": "Giornata 1",
               "social_urls": [],
               "competition": "platinum"
             },
@@ -2095,7 +2109,7 @@ export const sportsData: SportsData = {
               "youtube_url": "",
               "notes": "",
               "phase": "regular-season",
-              "round": "Giornata 6",
+              "round": "Giornata 4",
               "social_urls": [],
               "competition": "platinum"
             },
@@ -2114,7 +2128,7 @@ export const sportsData: SportsData = {
               "youtube_url": "",
               "notes": "",
               "phase": "regular-season",
-              "round": "Giornata 8",
+              "round": "Giornata 5",
               "social_urls": [],
               "competition": "platinum"
             },
@@ -2133,7 +2147,7 @@ export const sportsData: SportsData = {
               "youtube_url": "",
               "notes": "",
               "phase": "regular-season",
-              "round": "Giornata 9",
+              "round": "Giornata 6",
               "social_urls": [],
               "competition": "platinum"
             },
@@ -2419,7 +2433,7 @@ export const sportsData: SportsData = {
               "youtube_url": "",
               "notes": "",
               "phase": "regular-season",
-              "round": "Giornata 1",
+              "round": "Giornata 6",
               "social_urls": [],
               "competition": "gold"
             },
@@ -2457,7 +2471,7 @@ export const sportsData: SportsData = {
               "youtube_url": "",
               "notes": "",
               "phase": "regular-season",
-              "round": "Giornata 2",
+              "round": "Giornata 1",
               "social_urls": [],
               "competition": "gold"
             },
@@ -2495,7 +2509,7 @@ export const sportsData: SportsData = {
               "youtube_url": "",
               "notes": "",
               "phase": "regular-season",
-              "round": "Giornata 3",
+              "round": "Giornata 2",
               "social_urls": [],
               "competition": "gold"
             },
@@ -2571,7 +2585,7 @@ export const sportsData: SportsData = {
               "youtube_url": "",
               "notes": "",
               "phase": "regular-season",
-              "round": "Giornata 4",
+              "round": "Giornata 3",
               "social_urls": [],
               "competition": "gold"
             },
@@ -2647,7 +2661,7 @@ export const sportsData: SportsData = {
               "youtube_url": "",
               "notes": "",
               "phase": "regular-season",
-              "round": "Giornata 5",
+              "round": "Giornata 4",
               "social_urls": [],
               "competition": "gold"
             },
@@ -2704,7 +2718,7 @@ export const sportsData: SportsData = {
               "youtube_url": "",
               "notes": "",
               "phase": "regular-season",
-              "round": "Giornata 6",
+              "round": "Giornata 5",
               "social_urls": [],
               "competition": "gold"
             },
@@ -3035,7 +3049,7 @@ export const sportsData: SportsData = {
               "instagram_url": "https://www.instagram.com/p/DQzJBbjiOsd/|https://www.instagram.com/p/DQ10ar0iJjB/|https://www.instagram.com/reel/DRACF2siIEn/",
               "notes": "",
               "phase": "",
-              "round": "",
+              "round": "Giornata 1",
               "social_urls": [
                 "https://www.instagram.com/p/DQzJBbjiOsd/",
                 "https://www.instagram.com/p/DQ10ar0iJjB/",
@@ -3057,7 +3071,7 @@ export const sportsData: SportsData = {
               "instagram_url": "https://www.instagram.com/p/DRXGfCtiOzn/|https://www.instagram.com/p/DRZrPMeiMc4/|https://www.instagram.com/p/DRe1bzBiAXi/",
               "notes": "",
               "phase": "",
-              "round": "",
+              "round": "Giornata 2",
               "social_urls": [
                 "https://www.instagram.com/p/DRXGfCtiOzn/",
                 "https://www.instagram.com/p/DRZrPMeiMc4/",
@@ -3079,7 +3093,7 @@ export const sportsData: SportsData = {
               "instagram_url": "https://www.instagram.com/p/DRpOD7BCGTS/|https://www.instagram.com/p/DRrun3FCB52/|https://www.instagram.com/p/DRuKYediKGs/",
               "notes": "",
               "phase": "",
-              "round": "",
+              "round": "Giornata 3",
               "social_urls": [
                 "https://www.instagram.com/p/DRpOD7BCGTS/",
                 "https://www.instagram.com/p/DRrun3FCB52/",
@@ -3119,7 +3133,7 @@ export const sportsData: SportsData = {
               "instagram_url": "https://www.instagram.com/p/DUTKQOzCGTq/|https://www.instagram.com/p/DUVqSawiM2j/",
               "notes": "",
               "phase": "",
-              "round": "",
+              "round": "Giornata 6",
               "social_urls": [
                 "https://www.instagram.com/p/DUTKQOzCGTq/",
                 "https://www.instagram.com/p/DUVqSawiM2j/"
@@ -3140,7 +3154,7 @@ export const sportsData: SportsData = {
               "instagram_url": "https://www.instagram.com/p/DUdgoCNiN_D/|https://www.instagram.com/p/DUgKh37iMqn/|https://www.instagram.com/p/DUitfhFiMHE/|https://www.instagram.com/p/DUn81UEiPhS/",
               "notes": "",
               "phase": "",
-              "round": "",
+              "round": "Giornata 7",
               "social_urls": [
                 "https://www.instagram.com/p/DUdgoCNiN_D/",
                 "https://www.instagram.com/p/DUgKh37iMqn/",
@@ -3181,7 +3195,7 @@ export const sportsData: SportsData = {
               "instagram_url": "https://www.instagram.com/p/DVoDCmSiBaJ/|https://www.instagram.com/p/DVq-9WtiJZj/",
               "notes": "",
               "phase": "",
-              "round": "",
+              "round": "Giornata 10",
               "social_urls": [
                 "https://www.instagram.com/p/DVoDCmSiBaJ/",
                 "https://www.instagram.com/p/DVq-9WtiJZj/"
@@ -3202,7 +3216,7 @@ export const sportsData: SportsData = {
               "instagram_url": "https://www.instagram.com/p/DV6HVNpCFKX/|https://www.instagram.com/p/DV9Ef_AiGKd/",
               "notes": "",
               "phase": "",
-              "round": "",
+              "round": "Giornata 11",
               "social_urls": [
                 "https://www.instagram.com/p/DV6HVNpCFKX/",
                 "https://www.instagram.com/p/DV9Ef_AiGKd/"
@@ -3223,7 +3237,7 @@ export const sportsData: SportsData = {
               "instagram_url": "https://www.instagram.com/p/DWUOMNdCGo_/|https://www.instagram.com/p/DWZuBltDVhO/",
               "notes": "",
               "phase": "",
-              "round": "",
+              "round": "Giornata 12",
               "social_urls": [
                 "https://www.instagram.com/p/DWUOMNdCGo_/",
                 "https://www.instagram.com/p/DWZuBltDVhO/"
@@ -3244,7 +3258,7 @@ export const sportsData: SportsData = {
               "instagram_url": "https://www.instagram.com/p/DWgyiGNCNB1/|https://www.instagram.com/p/DWl_4JNCC_J/",
               "notes": "",
               "phase": "",
-              "round": "",
+              "round": "Giornata 13",
               "social_urls": [
                 "https://www.instagram.com/p/DWgyiGNCNB1/",
                 "https://www.instagram.com/p/DWl_4JNCC_J/"
@@ -3265,7 +3279,7 @@ export const sportsData: SportsData = {
               "instagram_url": "https://www.instagram.com/p/DW34ZrZiH4u/|https://www.instagram.com/p/DW_y1tDiPyW/",
               "notes": "",
               "phase": "",
-              "round": "",
+              "round": "Giornata 14",
               "social_urls": [
                 "https://www.instagram.com/p/DW34ZrZiH4u/",
                 "https://www.instagram.com/p/DW_y1tDiPyW/"
@@ -3286,7 +3300,7 @@ export const sportsData: SportsData = {
               "instagram_url": "https://www.instagram.com/p/DXCULRGiO6H/",
               "notes": "",
               "phase": "",
-              "round": "",
+              "round": "Giornata 15",
               "social_urls": [
                 "https://www.instagram.com/p/DXCULRGiO6H/"
               ],
@@ -3306,7 +3320,7 @@ export const sportsData: SportsData = {
               "instagram_url": "https://www.instagram.com/p/DU5_umAiNec/|https://www.instagram.com/p/DU-3HX3iDfP/",
               "notes": "",
               "phase": "",
-              "round": "",
+              "round": "Giornata 9",
               "social_urls": [
                 "https://www.instagram.com/p/DU5_umAiNec/",
                 "https://www.instagram.com/p/DU-3HX3iDfP/"
@@ -3327,7 +3341,7 @@ export const sportsData: SportsData = {
               "instagram_url": "https://www.instagram.com/p/DUv5VxWiIrV/|https://www.instagram.com/p/DUx9s8dCGfc/",
               "notes": "",
               "phase": "",
-              "round": "",
+              "round": "Giornata 8",
               "social_urls": [
                 "https://www.instagram.com/p/DUv5VxWiIrV/",
                 "https://www.instagram.com/p/DUx9s8dCGfc/"
@@ -3348,7 +3362,7 @@ export const sportsData: SportsData = {
               "instagram_url": "https://www.instagram.com/p/DTDnCefiCoJ/|https://www.instagram.com/p/DTFtJW3iAC-/",
               "notes": "",
               "phase": "",
-              "round": "",
+              "round": "Giornata 5",
               "social_urls": [
                 "https://www.instagram.com/p/DTDnCefiCoJ/",
                 "https://www.instagram.com/p/DTFtJW3iAC-/"
@@ -3387,7 +3401,7 @@ export const sportsData: SportsData = {
               "instagram_url": "https://www.instagram.com/p/DSFY7H1CJk5/|https://www.instagram.com/p/DSH-isICPPE/",
               "notes": "",
               "phase": "",
-              "round": "",
+              "round": "Giornata 4",
               "social_urls": [
                 "https://www.instagram.com/p/DSFY7H1CJk5/",
                 "https://www.instagram.com/p/DSH-isICPPE/"
