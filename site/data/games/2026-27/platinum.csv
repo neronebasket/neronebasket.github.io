@@ -7,8 +7,16 @@ id,date,time,status,home_team,away_team,home_score,away_score,venue,address,inst
 2026-27-platinum-nerone-g8,2027-02-04,21:15,scheduled,delfino-basket-anzio,nerone,,,Palestra Anzio,"Via Olimpica 46/B, Anzio (RM)",,,,regular-season,Giornata 8
 2026-27-platinum-nerone-g9,2027-02-14,20:30,scheduled,nerone,boys-90-fiumicino,,,Campo Quattro Casette,"Via Nettunense Km 36,500, Anzio (RM)",,,,regular-season,Giornata 9
 2026-27-platinum-other-g1,,,played,boys-90-fiumicino,delfino-basket-anzio,54,62,Scuola SMS Segrè,"Via del Faro 225, Fiumicino (RM)",,,,regular-season,Giornata 1
-2026-27-platinum-other-g2,2026-12-07,20:40,scheduled,cavese-93-blu,delfino-basket-anzio,,,Tensostruttura Andrea Lucidi,"Via Giacomo Matteotti SNC, Cave (RM)",,,,regular-season,Giornata 2
+2026-27-platinum-other-g2,2026-12-07,20:40,played,cavese-93-blu,delfino-basket-anzio,75,60,Tensostruttura Andrea Lucidi,"Via Giacomo Matteotti SNC, Cave (RM)",,,,regular-season,Giornata 2
 2026-27-platinum-other-g5,2027-01-09,20:30,scheduled,boys-90-fiumicino,cavese-93-blu,,,Scuola SMS Segrè,"Via del Faro 225, Fiumicino (RM)",,,,regular-season,Giornata 5
 2026-27-platinum-other-g6,2027-01-14,21:15,scheduled,delfino-basket-anzio,boys-90-fiumicino,,,Palestra Anzio,"Via Olimpica 46/B, Anzio (RM)",,,,regular-season,Giornata 6
 2026-27-platinum-other-g7,2027-01-28,21:15,scheduled,delfino-basket-anzio,cavese-93-blu,,,Palestra Anzio,"Via Olimpica 46/B, Anzio (RM)",,,,regular-season,Giornata 7
-2026-27-platinum-other-g10,2027-03-01,20:40,scheduled,cavese-93-blu,boys-90-fiumicino,,,Tensostruttura Andrea Lucidi,"Via Giacomo Matteotti SNC, Cave (RM)",,,,regular-season,Giornata 10
+2026-27-platinum-other-g10,2027-03-15,20:40,scheduled,cavese-93-blu,boys-90-fiumicino,,,Tensostruttura Andrea Lucidi,"Via Giacomo Matteotti SNC, Cave (RM)",,,,regular-season,Giornata 10
+2026-27-platinum-acilia-g2,2027-01-26,21:00,scheduled,acilia-red-foxes,nerone,,,PalaMagellano,"Via Andrea da Garessio 109, Acilia, Roma",,,,regular-season,Giornata 2
+2026-27-platinum-acilia-g7,2027-03-01,20:30,scheduled,nerone,acilia-red-foxes,,,Campo Quattro Casette,"Via Nettunense Km 36,500, Anzio (RM)",,,,regular-season,Giornata 7
+2026-27-platinum-acilia-g3,2027-01-19,21:00,scheduled,boys-90-fiumicino,acilia-red-foxes,,,Scuola SMS Segrè,"Via del Faro 225, Fiumicino (RM)",,,,regular-season,Giornata 3
+2026-27-platinum-acilia-g8,2027-02-23,21:00,scheduled,acilia-red-foxes,boys-90-fiumicino,,,PalaMagellano,"Via Andrea da Garessio 109, Acilia, Roma",,,,regular-season,Giornata 8
+2026-27-platinum-acilia-g4,2027-02-02,21:00,scheduled,acilia-red-foxes,cavese-93-blu,,,PalaMagellano,"Via Andrea da Garessio 109, Acilia, Roma",,,,regular-season,Giornata 4
+2026-27-platinum-acilia-g9,2027-03-08,20:40,scheduled,cavese-93-blu,acilia-red-foxes,,,Tensostruttura Andrea Lucidi,"Via Giacomo Matteotti SNC, Cave (RM)",,,,regular-season,Giornata 9
+2026-27-platinum-acilia-g5,2027-01-21,21:15,scheduled,delfino-basket-anzio,acilia-red-foxes,,,Palestra Anzio,"Via Olimpica 46/B, Anzio (RM)",,,,regular-season,Giornata 5
+2026-27-platinum-acilia-g10,2027-03-16,21:00,scheduled,acilia-red-foxes,delfino-basket-anzio,,,PalaMagellano,"Via Andrea da Garessio 109, Acilia, Roma",,,,regular-season,Giornata 10

@@ -29,6 +29,13 @@ delfino-basket-anzio:
   home_day: Lunedì
   home_time: "21:15"
 
+acilia-red-foxes:
+  name: Acilia Red Foxes
+  short_name: Acilia Red Foxes
+  logo: /assets/teams/2026-27/acilia-red-foxes.png
+  home_venue: PalaMagellano
+  home_address: Via Andrea da Garessio 109, Acilia, Roma
+
 evergreen-la-squad:
   name: ASD Polisportiva Evergreen La Squad
   short_name: La Squad
