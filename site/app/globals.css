@@ -214,6 +214,8 @@ h1 span { color: var(--red); }
 .competition-group li.club-team { background: #f2dadd; box-shadow: inset 4px 0 var(--red); }
 .competition-team-logo { display: grid; place-items: center; width: 44px; height: 44px; }
 .competition-team-logo img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+/* The tall Acilia crest fills its image slot more tightly than the other marks. */
+img[src$="/acilia-red-foxes.png"] { scale: .85; }
 .competition-team-logo-empty { background: #e4e1da; color: #77726b; font-size: .65rem; letter-spacing: .06em; }
 .competition-group li > span:last-child { display: grid; gap: 2px; min-width: 0; }
 .competition-group li strong { font-size: .78rem; line-height: 1.15; }
