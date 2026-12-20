@@ -1035,8 +1035,8 @@ export const sportsData: SportsData = {
         },
         {
           "id": "2026-27-platinum-nerone-g3",
-          "date": "2027-01-10",
-          "time": "20:30",
+          "date": "2027-02-24",
+          "time": "21:30",
           "status": "scheduled",
           "home_team": "nerone",
           "away_team": "delfino-basket-anzio",
@@ -1048,7 +1048,7 @@ export const sportsData: SportsData = {
           "youtube_url": "",
           "notes": "",
           "phase": "regular-season",
-          "round": "Giornata 3",
+          "round": "Giornata 7",
           "social_urls": [],
           "competition": "platinum"
         },
@@ -1056,11 +1056,11 @@ export const sportsData: SportsData = {
           "id": "2026-27-platinum-nerone-g4",
           "date": "2026-12-19",
           "time": "20:30",
-          "status": "scheduled",
+          "status": "played",
           "home_team": "boys-90-fiumicino",
           "away_team": "nerone",
-          "home_score": null,
-          "away_score": null,
+          "home_score": 44,
+          "away_score": 58,
           "venue": "Scuola SMS Segrè",
           "address": "Via del Faro 225, Fiumicino (RM)",
           "instagram_url": "",
@@ -1086,7 +1086,7 @@ export const sportsData: SportsData = {
           "youtube_url": "",
           "notes": "",
           "phase": "regular-season",
-          "round": "Giornata 4",
+          "round": "Giornata 3",
           "social_urls": [],
           "competition": "platinum"
         },
@@ -1105,7 +1105,7 @@ export const sportsData: SportsData = {
           "youtube_url": "",
           "notes": "",
           "phase": "regular-season",
-          "round": "Giornata 6",
+          "round": "Giornata 5",
           "social_urls": [],
           "competition": "platinum"
         },
@@ -1124,7 +1124,7 @@ export const sportsData: SportsData = {
           "youtube_url": "",
           "notes": "",
           "phase": "regular-season",
-          "round": "Giornata 7",
+          "round": "Giornata 6",
           "social_urls": [],
           "competition": "platinum"
         },
@@ -1257,7 +1257,7 @@ export const sportsData: SportsData = {
           "youtube_url": "",
           "notes": "",
           "phase": "regular-season",
-          "round": "Giornata 5",
+          "round": "Giornata 4",
           "social_urls": [],
           "competition": "platinum"
         },
@@ -1409,6 +1409,17 @@ export const sportsData: SportsData = {
           "difference": 15
         },
         {
+          "team_id": "nerone",
+          "played": 1,
+          "wins": 1,
+          "losses": 0,
+          "points_for": 58,
+          "points_against": 44,
+          "table_points": null,
+          "name": "Nerone Basket Anzio",
+          "difference": 14
+        },
+        {
           "team_id": "delfino-basket-anzio",
           "played": 2,
           "wins": 1,
@@ -1418,17 +1429,6 @@ export const sportsData: SportsData = {
           "table_points": null,
           "name": "ASD Delfino Basket Anzio",
           "difference": -7
-        },
-        {
-          "team_id": "nerone",
-          "played": 0,
-          "wins": 0,
-          "losses": 0,
-          "points_for": 0,
-          "points_against": 0,
-          "table_points": null,
-          "name": "Nerone Basket Anzio",
-          "difference": 0
         },
         {
           "team_id": "acilia-red-foxes",
@@ -1443,14 +1443,14 @@ export const sportsData: SportsData = {
         },
         {
           "team_id": "boys-90-fiumicino",
-          "played": 1,
+          "played": 2,
           "wins": 0,
-          "losses": 1,
-          "points_for": 54,
-          "points_against": 62,
+          "losses": 2,
+          "points_for": 98,
+          "points_against": 120,
           "table_points": null,
           "name": "ASCD Boys 90",
-          "difference": -8
+          "difference": -22
         }
       ]
     },
@@ -1638,11 +1638,11 @@ export const sportsData: SportsData = {
           "id": "2026-27-gold-170",
           "date": "2026-12-17",
           "time": "21:15",
-          "status": "scheduled",
+          "status": "played",
           "home_team": "cor-basket-villa-flaminia",
           "away_team": "nerone-bounganvillae",
-          "home_score": null,
-          "away_score": null,
+          "home_score": 57,
+          "away_score": 41,
           "venue": "Villa Flaminia",
           "address": "Via Donatello 20, Roma",
           "instagram_url": "",
@@ -1657,11 +1657,11 @@ export const sportsData: SportsData = {
           "id": "2026-27-gold-171",
           "date": "2026-12-18",
           "time": "21:45",
-          "status": "scheduled",
+          "status": "played",
           "home_team": "r3-bombers",
           "away_team": "elite-roma-young",
-          "home_score": null,
-          "away_score": null,
+          "home_score": 43,
+          "away_score": 51,
           "venue": "Pala De Pinedo",
           "address": "Via Francesco Morandini 30, Roma",
           "instagram_url": "",
@@ -1676,11 +1676,11 @@ export const sportsData: SportsData = {
           "id": "2026-27-gold-172",
           "date": "2026-12-19",
           "time": "16:30",
-          "status": "scheduled",
+          "status": "played",
           "home_team": "monteverde-parrots",
           "away_team": "elite-roma-all-saints",
-          "home_score": null,
-          "away_score": null,
+          "home_score": 39,
+          "away_score": 54,
           "venue": "Pala Cerioli",
           "address": "Via Filippo Taiani 50, Roma",
           "instagram_url": "",
@@ -2095,69 +2095,69 @@ export const sportsData: SportsData = {
       "standings": [
         {
           "team_id": "cor-basket-villa-flaminia",
-          "played": 3,
-          "wins": 2,
+          "played": 4,
+          "wins": 3,
           "losses": 1,
-          "points_for": 179,
-          "points_against": 161,
+          "points_for": 236,
+          "points_against": 202,
           "table_points": null,
           "name": "COR Basket Villa Flaminia",
-          "difference": 18
-        },
-        {
-          "team_id": "monteverde-parrots",
-          "played": 2,
-          "wins": 2,
-          "losses": 0,
-          "points_for": 101,
-          "points_against": 93,
-          "table_points": null,
-          "name": "ASD Monteverde Parrots",
-          "difference": 8
+          "difference": 34
         },
         {
           "team_id": "elite-roma-all-saints",
-          "played": 2,
-          "wins": 1,
+          "played": 3,
+          "wins": 2,
           "losses": 1,
-          "points_for": 121,
-          "points_against": 117,
+          "points_for": 175,
+          "points_against": 156,
           "table_points": null,
           "name": "Polisportiva EBR Elite Roma All Saints",
-          "difference": 4
+          "difference": 19
         },
         {
           "team_id": "elite-roma-young",
-          "played": 2,
-          "wins": 1,
+          "played": 3,
+          "wins": 2,
           "losses": 1,
-          "points_for": 119,
-          "points_against": 116,
+          "points_for": 170,
+          "points_against": 159,
           "table_points": null,
           "name": "Polisportiva EBR Elite Roma Young",
-          "difference": 3
+          "difference": 11
+        },
+        {
+          "team_id": "monteverde-parrots",
+          "played": 3,
+          "wins": 2,
+          "losses": 1,
+          "points_for": 140,
+          "points_against": 147,
+          "table_points": null,
+          "name": "ASD Monteverde Parrots",
+          "difference": -7
         },
         {
           "team_id": "nerone-bounganvillae",
-          "played": 1,
-          "wins": 0,
-          "losses": 1,
-          "points_for": 42,
-          "points_against": 48,
-          "table_points": null,
-          "name": "Nerone Basket Anzio BGV",
-          "difference": -6
-        },
-        {
-          "team_id": "r3-bombers",
           "played": 2,
           "wins": 0,
           "losses": 2,
-          "points_for": 106,
-          "points_against": 133,
+          "points_for": 83,
+          "points_against": 105,
+          "table_points": null,
+          "name": "Nerone Basket Anzio BGV",
+          "difference": -22
+        },
+        {
+          "team_id": "r3-bombers",
+          "played": 3,
+          "wins": 0,
+          "losses": 3,
+          "points_for": 149,
+          "points_against": 184,
           "table_points": null,
           "name": "A.S.D. R3 Bombers",
-          "difference": -27
+          "difference": -35
         }
       ]
     }
@@ -2230,8 +2230,8 @@ export const sportsData: SportsData = {
             },
             {
               "id": "2026-27-platinum-nerone-g3",
-              "date": "2027-01-10",
-              "time": "20:30",
+              "date": "2027-02-24",
+              "time": "21:30",
               "status": "scheduled",
               "home_team": "nerone",
               "away_team": "delfino-basket-anzio",
@@ -2243,7 +2243,7 @@ export const sportsData: SportsData = {
               "youtube_url": "",
               "notes": "",
               "phase": "regular-season",
-              "round": "Giornata 3",
+              "round": "Giornata 7",
               "social_urls": [],
               "competition": "platinum"
             },
@@ -2251,11 +2251,11 @@ export const sportsData: SportsData = {
               "id": "2026-27-platinum-nerone-g4",
               "date": "2026-12-19",
               "time": "20:30",
-              "status": "scheduled",
+              "status": "played",
               "home_team": "boys-90-fiumicino",
               "away_team": "nerone",
-              "home_score": null,
-              "away_score": null,
+              "home_score": 44,
+              "away_score": 58,
               "venue": "Scuola SMS Segrè",
               "address": "Via del Faro 225, Fiumicino (RM)",
               "instagram_url": "",
@@ -2281,7 +2281,7 @@ export const sportsData: SportsData = {
               "youtube_url": "",
               "notes": "",
               "phase": "regular-season",
-              "round": "Giornata 4",
+              "round": "Giornata 3",
               "social_urls": [],
               "competition": "platinum"
             },
@@ -2300,7 +2300,7 @@ export const sportsData: SportsData = {
               "youtube_url": "",
               "notes": "",
               "phase": "regular-season",
-              "round": "Giornata 6",
+              "round": "Giornata 5",
               "social_urls": [],
               "competition": "platinum"
             },
@@ -2319,7 +2319,7 @@ export const sportsData: SportsData = {
               "youtube_url": "",
               "notes": "",
               "phase": "regular-season",
-              "round": "Giornata 7",
+              "round": "Giornata 6",
               "social_urls": [],
               "competition": "platinum"
             },
@@ -2452,7 +2452,7 @@ export const sportsData: SportsData = {
               "youtube_url": "",
               "notes": "",
               "phase": "regular-season",
-              "round": "Giornata 5",
+              "round": "Giornata 4",
               "social_urls": [],
               "competition": "platinum"
             },
@@ -2604,6 +2604,17 @@ export const sportsData: SportsData = {
               "difference": 15
             },
             {
+              "team_id": "nerone",
+              "played": 1,
+              "wins": 1,
+              "losses": 0,
+              "points_for": 58,
+              "points_against": 44,
+              "table_points": null,
+              "name": "Nerone Basket Anzio",
+              "difference": 14
+            },
+            {
               "team_id": "delfino-basket-anzio",
               "played": 2,
               "wins": 1,
@@ -2613,17 +2624,6 @@ export const sportsData: SportsData = {
               "table_points": null,
               "name": "ASD Delfino Basket Anzio",
               "difference": -7
-            },
-            {
-              "team_id": "nerone",
-              "played": 0,
-              "wins": 0,
-              "losses": 0,
-              "points_for": 0,
-              "points_against": 0,
-              "table_points": null,
-              "name": "Nerone Basket Anzio",
-              "difference": 0
             },
             {
               "team_id": "acilia-red-foxes",
@@ -2638,14 +2638,14 @@ export const sportsData: SportsData = {
             },
             {
               "team_id": "boys-90-fiumicino",
-              "played": 1,
+              "played": 2,
               "wins": 0,
-              "losses": 1,
-              "points_for": 54,
-              "points_against": 62,
+              "losses": 2,
+              "points_for": 98,
+              "points_against": 120,
               "table_points": null,
               "name": "ASCD Boys 90",
-              "difference": -8
+              "difference": -22
             }
           ]
         },
@@ -2833,11 +2833,11 @@ export const sportsData: SportsData = {
               "id": "2026-27-gold-170",
               "date": "2026-12-17",
               "time": "21:15",
-              "status": "scheduled",
+              "status": "played",
               "home_team": "cor-basket-villa-flaminia",
               "away_team": "nerone-bounganvillae",
-              "home_score": null,
-              "away_score": null,
+              "home_score": 57,
+              "away_score": 41,
               "venue": "Villa Flaminia",
               "address": "Via Donatello 20, Roma",
               "instagram_url": "",
@@ -2852,11 +2852,11 @@ export const sportsData: SportsData = {
               "id": "2026-27-gold-171",
               "date": "2026-12-18",
               "time": "21:45",
-              "status": "scheduled",
+              "status": "played",
               "home_team": "r3-bombers",
               "away_team": "elite-roma-young",
-              "home_score": null,
-              "away_score": null,
+              "home_score": 43,
+              "away_score": 51,
               "venue": "Pala De Pinedo",
               "address": "Via Francesco Morandini 30, Roma",
               "instagram_url": "",
@@ -2871,11 +2871,11 @@ export const sportsData: SportsData = {
               "id": "2026-27-gold-172",
               "date": "2026-12-19",
               "time": "16:30",
-              "status": "scheduled",
+              "status": "played",
               "home_team": "monteverde-parrots",
               "away_team": "elite-roma-all-saints",
-              "home_score": null,
-              "away_score": null,
+              "home_score": 39,
+              "away_score": 54,
               "venue": "Pala Cerioli",
               "address": "Via Filippo Taiani 50, Roma",
               "instagram_url": "",
@@ -3290,69 +3290,69 @@ export const sportsData: SportsData = {
           "standings": [
             {
               "team_id": "cor-basket-villa-flaminia",
-              "played": 3,
-              "wins": 2,
+              "played": 4,
+              "wins": 3,
               "losses": 1,
-              "points_for": 179,
-              "points_against": 161,
+              "points_for": 236,
+              "points_against": 202,
               "table_points": null,
               "name": "COR Basket Villa Flaminia",
-              "difference": 18
-            },
-            {
-              "team_id": "monteverde-parrots",
-              "played": 2,
-              "wins": 2,
-              "losses": 0,
-              "points_for": 101,
-              "points_against": 93,
-              "table_points": null,
-              "name": "ASD Monteverde Parrots",
-              "difference": 8
+              "difference": 34
             },
             {
               "team_id": "elite-roma-all-saints",
-              "played": 2,
-              "wins": 1,
+              "played": 3,
+              "wins": 2,
               "losses": 1,
-              "points_for": 121,
-              "points_against": 117,
+              "points_for": 175,
+              "points_against": 156,
               "table_points": null,
               "name": "Polisportiva EBR Elite Roma All Saints",
-              "difference": 4
+              "difference": 19
             },
             {
               "team_id": "elite-roma-young",
-              "played": 2,
-              "wins": 1,
+              "played": 3,
+              "wins": 2,
               "losses": 1,
-              "points_for": 119,
-              "points_against": 116,
+              "points_for": 170,
+              "points_against": 159,
               "table_points": null,
               "name": "Polisportiva EBR Elite Roma Young",
-              "difference": 3
+              "difference": 11
+            },
+            {
+              "team_id": "monteverde-parrots",
+              "played": 3,
+              "wins": 2,
+              "losses": 1,
+              "points_for": 140,
+              "points_against": 147,
+              "table_points": null,
+              "name": "ASD Monteverde Parrots",
+              "difference": -7
             },
             {
               "team_id": "nerone-bounganvillae",
-              "played": 1,
-              "wins": 0,
-              "losses": 1,
-              "points_for": 42,
-              "points_against": 48,
-              "table_points": null,
-              "name": "Nerone Basket Anzio BGV",
-              "difference": -6
-            },
-            {
-              "team_id": "r3-bombers",
               "played": 2,
               "wins": 0,
               "losses": 2,
-              "points_for": 106,
-              "points_against": 133,
+              "points_for": 83,
+              "points_against": 105,
+              "table_points": null,
+              "name": "Nerone Basket Anzio BGV",
+              "difference": -22
+            },
+            {
+              "team_id": "r3-bombers",
+              "played": 3,
+              "wins": 0,
+              "losses": 3,
+              "points_for": 149,
+              "points_against": 184,
               "table_points": null,
               "name": "A.S.D. R3 Bombers",
-              "difference": -27
+              "difference": -35
             }
           ]
         }
