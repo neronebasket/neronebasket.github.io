@@ -5,7 +5,7 @@ export type WeekFormat = 'post' | 'story';
 export type WeekLayout = 'glass' | 'poster';
 export type ResultLayout = 'photo' | 'scoreboard';
 export type UispDivision = 'platinum' | 'gold';
-export const MATCHDAY_BACKGROUNDS: Record<UispDivision, string> = { platinum: '#000000', gold: '#c80b1d' };
+export const MATCHDAY_BACKGROUNDS: Record<UispDivision, string> = { platinum: '#151314', gold: '#c80b1d' };
 
 export function resultCompetitionTitle(division: UispDivision) {
   return `CAMPIONATO AM. UISP ${division.toUpperCase()}`;
@@ -564,7 +564,14 @@ async function matchday(ctx: CanvasRenderingContext2D, s: GraphicState) {
   ctx.fillRect(0, 0, 1080, 1350);
   if (background !== '#000000') {
     const vignette = ctx.createRadialGradient(540, 560, 80, 540, 650, 940);
-    vignette.addColorStop(0, '#ffffff0d'); vignette.addColorStop(1, '#1900083d');
+    if (s.matchdayDivision === 'platinum' && background.toLowerCase() === MATCHDAY_BACKGROUNDS.platinum) {
+      vignette.addColorStop(0, '#161415');
+      vignette.addColorStop(.43, background);
+      vignette.addColorStop(1, '#0b0708');
+    } else {
+      vignette.addColorStop(0, '#ffffff0d');
+      vignette.addColorStop(1, '#1900083d');
+    }
     ctx.fillStyle = vignette; ctx.fillRect(0, 0, 1080, 1350);
     drawMatchdayGrain(ctx);
   }
