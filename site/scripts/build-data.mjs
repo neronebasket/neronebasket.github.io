@@ -210,6 +210,8 @@ const clubTeamIds = new Set(['nerone', 'nerone-bounganvillae']);
 const seasonRouteId = (seasonId) => seasonId.split('-')[1]?.slice(-2) ?? seasonId;
 const sitemapRoutes = [...new Set([
   '/',
+  '/campionati',
+  '/partite',
   '/calendario',
   '/roster',
   '/notizie',

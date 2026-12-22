@@ -232,6 +232,7 @@ h1 span { color: var(--red); }
 .content-heading h2 { margin: 0; font-family: var(--display); font-size: clamp(2.2rem, 4vw, 4.2rem); line-height: .95; text-transform: uppercase; }
 .standings-panel { min-width: 0; }
 .standings-panel-wide { width: 100%; }
+.standings-panel-wide + .competition-format { margin-top: 40px; }
 .standings-table { border-top: 3px solid var(--ink); font-variant-numeric: tabular-nums; }
 .standings-table th { height: 48px; border-color: #c5c2bb; color: #74716b; font-size: .69rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
 .standings-table td { border-color: #d5d2cb; }

@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://neronebasket.github.io/</loc></url>
+  <url><loc>https://neronebasket.github.io/campionati</loc></url>
+  <url><loc>https://neronebasket.github.io/partite</loc></url>
   <url><loc>https://neronebasket.github.io/calendario</loc></url>
   <url><loc>https://neronebasket.github.io/roster</loc></url>
   <url><loc>https://neronebasket.github.io/notizie</loc></url>

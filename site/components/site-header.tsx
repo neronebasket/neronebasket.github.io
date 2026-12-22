@@ -2,12 +2,10 @@ import Link from '@/components/site-link';
 import { Menu } from 'lucide-react';
 import { assetPath, sitePath } from '@/lib/paths';
 import { sportsData } from '@/lib/generated-data';
-import { archivePath } from '@/lib/site-data';
 
-const primaryCompetition = sportsData.competitions[0]?.id ?? 'platinum';
 const links = [
   { href: '/campionati', label: 'Campionati' },
-  { href: archivePath('partite', primaryCompetition, sportsData.season), label: 'Partite' },
+  { href: '/partite', label: 'Partite' },
   { href: '/calendario', label: 'Calendario' },
   { href: '/roster', label: 'Roster' },
   { href: '/notizie', label: 'Notizie' },
