@@ -3,6 +3,13 @@ import { assetPath } from '@/lib/paths';
 export type GraphicType = 'calendario' | 'week' | 'matchday' | 'risultato' | 'partita-completa';
 export type WeekFormat = 'post' | 'story';
 export type WeekLayout = 'glass' | 'poster';
+export type ResultLayout = 'photo' | 'scoreboard';
+export type UispDivision = 'platinum' | 'gold';
+export const MATCHDAY_BACKGROUNDS: Record<UispDivision, string> = { platinum: '#000000', gold: '#c80b1d' };
+
+export function resultCompetitionTitle(division: UispDivision) {
+  return `CAMPIONATO AM. UISP ${division.toUpperCase()}`;
+}
 export type GlassLayer = 'behind' | 'front';
 export type Appointment = { id: string; club: 'nerone' | 'nerone-bounganvillae'; date: string; time: string; opponent: string; atHome: boolean };
 export type WeekMatch = {
@@ -31,6 +38,7 @@ export type GraphicState = {
   glasses: Glass[]; homeTeam: string; awayTeam: string;
   homeLogo: string; awayLogo: string; competition: string; dateTime: string; address: string;
   homeScore: string; awayScore: string; resultClubSide: 'home' | 'away' | 'none';
+  resultLayout: ResultLayout; resultDivision: UispDivision; matchdayDivision: UispDivision;
   matchdayBackground: string; matchdaySubject: string; matchdayTeamName: string; matchdayPlayerName: string;
   matchdayDate: string; matchdayTime: string; matchdaySubjectX: number; matchdaySubjectY: number; matchdaySubjectZoom: number;
   matchdayShadowX: number; matchdayShadowY: number; matchdayShadowWidth: number; matchdayShadowHeight: number;
@@ -551,12 +559,15 @@ function matchdayDateLabel(value: string) {
     : new Intl.DateTimeFormat('it-IT', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }).format(date).toUpperCase();
 }
 async function matchday(ctx: CanvasRenderingContext2D, s: GraphicState) {
-  ctx.fillStyle = /^#[0-9a-f]{6}$/i.test(s.matchdayBackground) ? s.matchdayBackground : '#c80b1d';
+  const background = /^#[0-9a-f]{6}$/i.test(s.matchdayBackground) ? s.matchdayBackground : MATCHDAY_BACKGROUNDS[s.matchdayDivision];
+  ctx.fillStyle = background;
   ctx.fillRect(0, 0, 1080, 1350);
-  const vignette = ctx.createRadialGradient(540, 560, 80, 540, 650, 940);
-  vignette.addColorStop(0, '#ffffff0d'); vignette.addColorStop(1, '#1900083d');
-  ctx.fillStyle = vignette; ctx.fillRect(0, 0, 1080, 1350);
-  drawMatchdayGrain(ctx);
+  if (background !== '#000000') {
+    const vignette = ctx.createRadialGradient(540, 560, 80, 540, 650, 940);
+    vignette.addColorStop(0, '#ffffff0d'); vignette.addColorStop(1, '#1900083d');
+    ctx.fillStyle = vignette; ctx.fillRect(0, 0, 1080, 1350);
+    drawMatchdayGrain(ctx);
+  }
 
   ctx.fillStyle = '#f7f3ee';
   ctx.font = 'italic 700 22px Georgia, serif';
@@ -620,40 +631,78 @@ async function matchday(ctx: CanvasRenderingContext2D, s: GraphicState) {
   ctx.font = 'italic 700 25px Georgia, serif';
   trackedText(ctx, s.matchdayPlayerName || 'NOME GIOCATORE', 540, 1276, 815, 5);
 }
+function drawResultScore(ctx: CanvasRenderingContext2D, value: string, centerX: number, centerY: number, size: number, filled: boolean, strokeWidth: number) {
+  const score = value || '0';
+  ctx.save();
+  ctx.font = `${size}px Anton, Impact, sans-serif`;
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  ctx.lineJoin = 'round';
+  const metrics = ctx.measureText(score);
+  const scoreX = centerX + (metrics.actualBoundingBoxLeft - metrics.actualBoundingBoxRight) / 2;
+  const baseline = centerY + (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2;
+  if (!filled) {
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = strokeWidth;
+    ctx.strokeText(score, scoreX, baseline);
+  }
+  ctx.fillStyle = filled ? '#fff' : '#111';
+  ctx.fillText(score, scoreX, baseline);
+  ctx.restore();
+}
+
+function drawResultScoreboard(ctx: CanvasRenderingContext2D, s: GraphicState, strip: HTMLImageElement, home: HTMLImageElement | null, away: HTMLImageElement | null, sponsor: HTMLImageElement | null) {
+  const center = 540;
+  const family = '"DM Sans", Arial, sans-serif';
+  const homeCenter = 328;
+  const awayCenter = 752;
+  // Reuse the strip's texture between its white rails.
+  ctx.drawImage(strip, strip.width * .12, 0, strip.width * .76, strip.height, 0, 0, 1080, 1350);
+  ctx.fillStyle = '#f7f3ee';
+  ctx.fillRect(22, 0, 4, 1350);
+  ctx.fillRect(1054, 0, 4, 1350);
+
+  const heading = s.competition.trim().toLocaleUpperCase('it-IT');
+  const standardHeading = heading.match(/^(CAMPIONATO AM\.)\s+(UISP (?:PLATINUM|GOLD))$/);
+  if (standardHeading) {
+    text(ctx, standardHeading[1], center, 92, 760, 44, family, '700', 'center');
+    text(ctx, standardHeading[2], center, 145, 760, 44, family, '700', 'center');
+  } else {
+    lines(ctx, heading, center, 92, 740, 3, 44, 49, family, '700', 'center');
+  }
+
+  ctx.fillStyle = '#f7f3ee9c';
+  ctx.fillRect(center - 1, 313, 2, 546);
+  if (home) containVisible(ctx, home, homeCenter - 139, 313, 278, 246);
+  if (away) containVisible(ctx, away, awayCenter - 139, 313, 278, 246);
+  const scoreSize = Math.max(s.homeScore.length, s.awayScore.length) > 2 ? 208 : 270;
+  drawResultScore(ctx, s.homeScore, homeCenter, 736, scoreSize, s.resultClubSide === 'home', 12);
+  drawResultScore(ctx, s.awayScore, awayCenter, 736, scoreSize, s.resultClubSide === 'away', 12);
+
+  ctx.fillStyle = '#f7f3ee';
+  text(ctx, 'PRESENTED BY', center, 994, 400, 32, family, '700', 'center');
+  if (sponsor) containVisible(ctx, sponsor, center - 132, 1055, 264, 188);
+}
+
 async function risultato(ctx: CanvasRenderingContext2D, s: GraphicState) {
   const stripCenterX = 847;
   ctx.fillStyle = '#171717'; ctx.fillRect(0, 0, 1080, 1350);
-  const photo = await optionalImage(s.photo);
+  const sponsor = SPONSORS.find(item => item.id === s.sponsor) ?? SPONSORS[2];
+  const [strip, home, away, logo, photo] = await Promise.all([
+    image('/assets/elementi_social/black_strip.png'), optionalImage(s.homeLogo), optionalImage(s.awayLogo),
+    optionalImage(sponsor.logo), optionalImage(s.resultLayout === 'scoreboard' ? '' : s.photo),
+  ]);
+  if (s.resultLayout === 'scoreboard') {
+    drawResultScoreboard(ctx, s, strip, home, away, logo);
+    return;
+  }
   if (photo) cover(ctx, photo, 0, 0, 1080, 1350, s.photoZoom, s.photoX, s.photoY);
-  ctx.drawImage(await image('/assets/elementi_social/black_strip.png'), 655, 0, 384, 1350);
+  ctx.drawImage(strip, 655, 0, 384, 1350);
   ctx.fillStyle = '#fff';
   lines(ctx, s.competition.toUpperCase(), stripCenterX, 34, 290, 3, 29, 34, '"DM Sans", Arial, sans-serif', '700', 'center');
-  const home = await optionalImage(s.homeLogo), away = await optionalImage(s.awayLogo);
   if (home) containVisible(ctx, home, stripCenterX - 90, 200, 180, 170);
-  const drawScore = (value: string, centerY: number, side: 'home' | 'away') => {
-    const isNerone = s.resultClubSide === side;
-    const score = value || '0';
-    ctx.save();
-    ctx.font = '150px Anton, Impact, sans-serif';
-    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-    ctx.lineJoin = 'round';
-    const metrics = ctx.measureText(score);
-    const scoreX = stripCenterX + (metrics.actualBoundingBoxLeft - metrics.actualBoundingBoxRight) / 2;
-    const baseline = centerY + (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2;
-    if (!isNerone) {
-      ctx.strokeStyle = '#fff'; ctx.lineWidth = 9;
-      ctx.strokeText(score, scoreX, baseline);
-    }
-    ctx.fillStyle = isNerone ? '#fff' : '#111';
-    ctx.fillText(score, scoreX, baseline);
-    ctx.restore();
-  };
-  drawScore(s.homeScore, 485, 'home');
-  drawScore(s.awayScore, 740, 'away');
+  drawResultScore(ctx, s.homeScore, stripCenterX, 485, 150, s.resultClubSide === 'home', 9);
+  drawResultScore(ctx, s.awayScore, stripCenterX, 740, 150, s.resultClubSide === 'away', 9);
   if (away) containVisible(ctx, away, stripCenterX - 90, 855, 180, 170);
   text(ctx, 'PRESENTED BY', stripCenterX, 1090, 270, 27, '"DM Sans", Arial, sans-serif', '700', 'center');
-  const sponsor = SPONSORS.find(item => item.id === s.sponsor) ?? SPONSORS[2];
-  const logo = await optionalImage(sponsor.logo);
   if (logo) containVisible(ctx, logo, stripCenterX - 110, 1137, 220, 190);
 }
 

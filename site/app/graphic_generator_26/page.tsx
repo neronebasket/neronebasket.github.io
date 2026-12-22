@@ -20,7 +20,7 @@ export default function GraphicGeneratorPage() {
       away: sportsData.teams[game.away_team]?.short_name ?? game.away_team,
       homeLogo: sportsData.teams[game.home_team]?.logo_on_dark ?? sportsData.teams[game.home_team]?.logo ?? '',
       awayLogo: sportsData.teams[game.away_team]?.logo_on_dark ?? sportsData.teams[game.away_team]?.logo ?? '',
-      competition: game.phase === 'friendly' ? 'Amichevole' : 'Campionato Amatori UISP',
+      division: competition.id === 'gold' ? 'gold' : 'platinum',
       league: game.phase === 'friendly' ? 'Amichevole' : competition.name,
       round: game.round || (game.phase === 'friendly' ? 'Amichevole' : ''),
       venue: game.venue,
