@@ -1018,11 +1018,11 @@ export const sportsData: SportsData = {
           "id": "2026-27-platinum-nerone-g1",
           "date": "2026-12-22",
           "time": "21:30",
-          "status": "scheduled",
+          "status": "played",
           "home_team": "nerone",
           "away_team": "cavese-93-blu",
-          "home_score": null,
-          "away_score": null,
+          "home_score": 29,
+          "away_score": 52,
           "venue": "Campo Quattro Casette",
           "address": "Via Nettunense Km 36,500, Anzio (RM)",
           "instagram_url": "",
@@ -1399,25 +1399,14 @@ export const sportsData: SportsData = {
       "standings": [
         {
           "team_id": "cavese-93-blu",
-          "played": 1,
-          "wins": 1,
+          "played": 2,
+          "wins": 2,
           "losses": 0,
-          "points_for": 75,
-          "points_against": 60,
+          "points_for": 127,
+          "points_against": 89,
           "table_points": null,
           "name": "USD Basket Cavese 93 Blu",
-          "difference": 15
-        },
-        {
-          "team_id": "nerone",
-          "played": 1,
-          "wins": 1,
-          "losses": 0,
-          "points_for": 58,
-          "points_against": 44,
-          "table_points": null,
-          "name": "Nerone Basket Anzio",
-          "difference": 14
+          "difference": 38
         },
         {
           "team_id": "delfino-basket-anzio",
@@ -1429,6 +1418,17 @@ export const sportsData: SportsData = {
           "table_points": null,
           "name": "ASD Delfino Basket Anzio",
           "difference": -7
+        },
+        {
+          "team_id": "nerone",
+          "played": 2,
+          "wins": 1,
+          "losses": 1,
+          "points_for": 87,
+          "points_against": 96,
+          "table_points": null,
+          "name": "Nerone Basket Anzio",
+          "difference": -9
         },
         {
           "team_id": "acilia-red-foxes",
@@ -1714,11 +1714,11 @@ export const sportsData: SportsData = {
           "id": "2026-27-gold-174",
           "date": "2026-12-21",
           "time": "20:10",
-          "status": "scheduled",
+          "status": "played",
           "home_team": "elite-roma-all-saints",
           "away_team": "nerone-bounganvillae",
-          "home_score": null,
-          "away_score": null,
+          "home_score": 71,
+          "away_score": 37,
           "venue": "Colle La Salle",
           "address": "Via dell'Imbrecciato 181, Roma",
           "instagram_url": "",
@@ -2094,6 +2094,17 @@ export const sportsData: SportsData = {
       "playerStats": [],
       "standings": [
         {
+          "team_id": "elite-roma-all-saints",
+          "played": 4,
+          "wins": 3,
+          "losses": 1,
+          "points_for": 246,
+          "points_against": 193,
+          "table_points": null,
+          "name": "Polisportiva EBR Elite Roma All Saints",
+          "difference": 53
+        },
+        {
           "team_id": "cor-basket-villa-flaminia",
           "played": 4,
           "wins": 3,
@@ -2103,17 +2114,6 @@ export const sportsData: SportsData = {
           "table_points": null,
           "name": "COR Basket Villa Flaminia",
           "difference": 34
-        },
-        {
-          "team_id": "elite-roma-all-saints",
-          "played": 3,
-          "wins": 2,
-          "losses": 1,
-          "points_for": 175,
-          "points_against": 156,
-          "table_points": null,
-          "name": "Polisportiva EBR Elite Roma All Saints",
-          "difference": 19
         },
         {
           "team_id": "elite-roma-young",
@@ -2138,17 +2138,6 @@ export const sportsData: SportsData = {
           "difference": -7
         },
         {
-          "team_id": "nerone-bounganvillae",
-          "played": 2,
-          "wins": 0,
-          "losses": 2,
-          "points_for": 83,
-          "points_against": 105,
-          "table_points": null,
-          "name": "Nerone Basket Anzio BGV",
-          "difference": -22
-        },
-        {
           "team_id": "r3-bombers",
           "played": 3,
           "wins": 0,
@@ -2158,6 +2147,17 @@ export const sportsData: SportsData = {
           "table_points": null,
           "name": "A.S.D. R3 Bombers",
           "difference": -35
+        },
+        {
+          "team_id": "nerone-bounganvillae",
+          "played": 3,
+          "wins": 0,
+          "losses": 3,
+          "points_for": 120,
+          "points_against": 176,
+          "table_points": null,
+          "name": "Nerone Basket Anzio BGV",
+          "difference": -56
         }
       ]
     }
@@ -2213,11 +2213,11 @@ export const sportsData: SportsData = {
               "id": "2026-27-platinum-nerone-g1",
               "date": "2026-12-22",
               "time": "21:30",
-              "status": "scheduled",
+              "status": "played",
               "home_team": "nerone",
               "away_team": "cavese-93-blu",
-              "home_score": null,
-              "away_score": null,
+              "home_score": 29,
+              "away_score": 52,
               "venue": "Campo Quattro Casette",
               "address": "Via Nettunense Km 36,500, Anzio (RM)",
               "instagram_url": "",
@@ -2594,25 +2594,14 @@ export const sportsData: SportsData = {
           "standings": [
             {
               "team_id": "cavese-93-blu",
-              "played": 1,
-              "wins": 1,
+              "played": 2,
+              "wins": 2,
               "losses": 0,
-              "points_for": 75,
-              "points_against": 60,
+              "points_for": 127,
+              "points_against": 89,
               "table_points": null,
               "name": "USD Basket Cavese 93 Blu",
-              "difference": 15
-            },
-            {
-              "team_id": "nerone",
-              "played": 1,
-              "wins": 1,
-              "losses": 0,
-              "points_for": 58,
-              "points_against": 44,
-              "table_points": null,
-              "name": "Nerone Basket Anzio",
-              "difference": 14
+              "difference": 38
             },
             {
               "team_id": "delfino-basket-anzio",
@@ -2624,6 +2613,17 @@ export const sportsData: SportsData = {
               "table_points": null,
               "name": "ASD Delfino Basket Anzio",
               "difference": -7
+            },
+            {
+              "team_id": "nerone",
+              "played": 2,
+              "wins": 1,
+              "losses": 1,
+              "points_for": 87,
+              "points_against": 96,
+              "table_points": null,
+              "name": "Nerone Basket Anzio",
+              "difference": -9
             },
             {
               "team_id": "acilia-red-foxes",
@@ -2909,11 +2909,11 @@ export const sportsData: SportsData = {
               "id": "2026-27-gold-174",
               "date": "2026-12-21",
               "time": "20:10",
-              "status": "scheduled",
+              "status": "played",
               "home_team": "elite-roma-all-saints",
               "away_team": "nerone-bounganvillae",
-              "home_score": null,
-              "away_score": null,
+              "home_score": 71,
+              "away_score": 37,
               "venue": "Colle La Salle",
               "address": "Via dell'Imbrecciato 181, Roma",
               "instagram_url": "",
@@ -3289,6 +3289,17 @@ export const sportsData: SportsData = {
           "playerStats": [],
           "standings": [
             {
+              "team_id": "elite-roma-all-saints",
+              "played": 4,
+              "wins": 3,
+              "losses": 1,
+              "points_for": 246,
+              "points_against": 193,
+              "table_points": null,
+              "name": "Polisportiva EBR Elite Roma All Saints",
+              "difference": 53
+            },
+            {
               "team_id": "cor-basket-villa-flaminia",
               "played": 4,
               "wins": 3,
@@ -3298,17 +3309,6 @@ export const sportsData: SportsData = {
               "table_points": null,
               "name": "COR Basket Villa Flaminia",
               "difference": 34
-            },
-            {
-              "team_id": "elite-roma-all-saints",
-              "played": 3,
-              "wins": 2,
-              "losses": 1,
-              "points_for": 175,
-              "points_against": 156,
-              "table_points": null,
-              "name": "Polisportiva EBR Elite Roma All Saints",
-              "difference": 19
             },
             {
               "team_id": "elite-roma-young",
@@ -3333,17 +3333,6 @@ export const sportsData: SportsData = {
               "difference": -7
             },
             {
-              "team_id": "nerone-bounganvillae",
-              "played": 2,
-              "wins": 0,
-              "losses": 2,
-              "points_for": 83,
-              "points_against": 105,
-              "table_points": null,
-              "name": "Nerone Basket Anzio BGV",
-              "difference": -22
-            },
-            {
               "team_id": "r3-bombers",
               "played": 3,
               "wins": 0,
@@ -3353,6 +3342,17 @@ export const sportsData: SportsData = {
               "table_points": null,
               "name": "A.S.D. R3 Bombers",
               "difference": -35
+            },
+            {
+              "team_id": "nerone-bounganvillae",
+              "played": 3,
+              "wins": 0,
+              "losses": 3,
+              "points_for": 120,
+              "points_against": 176,
+              "table_points": null,
+              "name": "Nerone Basket Anzio BGV",
+              "difference": -56
             }
           ]
         }

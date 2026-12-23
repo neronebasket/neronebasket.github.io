@@ -66,7 +66,7 @@ test('il calendario Platinum 2026/27 include Acilia e otto partite del Nerone', 
 
   assert.equal(regularSeason.length, 20);
   assert.equal(neroneGames.length, 8);
-  assert.match(platinumCsv, /2026-27-platinum-nerone-g1,2026-12-22,21:30,scheduled,nerone,cavese-93-blu/);
+  assert.match(platinumCsv, /2026-27-platinum-nerone-g1,2026-12-22,21:30,played,nerone,cavese-93-blu,29,52/);
   assert.match(platinumCsv, /2026-27-platinum-nerone-g3,2027-02-24,21:30,scheduled,nerone,delfino-basket-anzio/);
   assert.match(platinumCsv, /2026-27-platinum-nerone-g4,2026-12-19,20:30,played,boys-90-fiumicino,nerone,44,58/);
   assert.doesNotMatch(platinumCsv, /supernova-fiumicino-a/);
